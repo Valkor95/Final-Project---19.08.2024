@@ -3,6 +3,10 @@
 Type: grilling
 Status: open
 
+## Migration context
+
+Milestone 1 of the [Bulletproof React roadmap](../../../ROADMAP.md) captures the current baseline before moving app composition and replacing the shell. The command baseline is recorded in the roadmap. Include catalog, cart and checkout screens so feature moves can be reviewed against the same baseline.
+
 ## Question
 
 What counts as an acceptable match to the existing storefront, and which responsive or accessibility fixes may change it? The roadmap asks us to preserve the current look and shopping flows while improving small-screen behavior.

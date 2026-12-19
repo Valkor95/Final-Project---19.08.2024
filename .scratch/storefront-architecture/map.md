@@ -1,27 +1,35 @@
-# Cart and checkout architecture
+# Bulletproof React storefront architecture
 
 Label: wayfinder:map
 
 ## Destination
 
-A refactor plan that gives saved carts, cart pricing, and checkout order submission clear owners. The plan defines how the storefront recovers from a missing price, a stale warehouse response, or a failed order request.
+Implement independent catalog, cart and checkout features with app-level composition, shared configured infrastructure, one cart pricing calculation and reliable order submission. The [architecture rules](../../BULLETPROOF_REACT_RULES.md) define import direction and ownership. The [roadmap](../../ROADMAP.md) defines milestone order and maps every existing source file to its destination.
 
 ## Notes
 
-- Start with the [architecture review report](/tmp/architecture-review-20261216T144237Z.html) and the [storefront roadmap](../../ROADMAP.md). Use `codebase-design` for module depth and test seams, and `grilling` and `domain-modeling` for behavior decisions.
-- Plan against the existing routes, integrations, and `cartCount` storage key with its `{ id, quantity }` item shape. Use the current Redux cart for submission, as proposed in the roadmap.
-- The report ranks order intake first for impact. A practical implementation sequence to evaluate is to consolidate cart reads before wiring the new checkout flow. Cart persistence can be refactored independently and should be in place before checking that a confirmed order clears the saved cart.
-- The [MUI storefront migration map](../mui-migration/map.md) owns layout and presentation. This map owns the rules that determine what those screens display.
+- Milestones 1 and 2 establish app composition and the catalog feature. Milestone 3 establishes cart state, persistence and a common pricing result based on catalog data supplied by the app. Milestone 4 uses that result in checkout and centralizes request orchestration. Milestone 5 removes temporary legacy paths and verifies imports.
+- Plan against the existing routes, integrations and `cartCount` storage key with `{ id, quantity }` items. Use the current Redux cart at order submission, with an app-owned callback for confirmation and navigation.
+- The feature interfaces should be small and usable by app routes and tests. Use `codebase-design` for module design and `grilling` and `domain-modeling` for unresolved behavior decisions.
+- The [MUI storefront migration map](../mui-migration/map.md) owns layout and presentation decisions. The tickets below establish the data and outcomes those screens display.
 
 ## Decisions so far
 
-<!-- Add links to resolved tickets here. -->
+- Adopt `app/`, `features/` and common root directories as specified in the architecture rules. Compose catalog, cart and checkout through app routes and hooks, with direct file imports and no feature-to-feature imports.
+- Keep React Router, Redux Toolkit, RTK Query and Formik/Yup for the migration. Configure the FakeStore RTK Query base once in `lib/` and declare endpoints within their owning features.
+
+## Open issues
+
+- [01 Cart pricing and product availability](issues/01-cart-pricing.md) (milestone 3)
+- [02 Saved cart recovery and write timing](issues/02-cart-persistence.md) (milestone 3)
+- [03 Warehouse selection](issues/03-delivery-selection.md) (milestone 4)
+- [04 Order submission and cart clearing](issues/04-order-submission.md) (milestone 4)
 
 ## Not yet specified
 
-- Whether the chosen seams expose any recurring test setup that warrants a shared harness once the workflow scenarios are agreed.
+- The exact availability and pricing result contract, persistence recovery rules, warehouse validity and cart clearing behavior covered in the issues above.
+- Whether repeated test setup warrants shared fixtures or a test harness once workflow scenarios are agreed.
 
 ## Out of scope
 
-- A repository-wide folder migration or a choice between the draft `src/features/` and `src/modules/` layouts.
-- Replacing the current catalog, delivery, or order integrations and adding new shopping features.
+- Replacing current catalog, delivery or order integrations, and implementing new shopping features.

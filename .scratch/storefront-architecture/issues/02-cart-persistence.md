@@ -5,7 +5,7 @@ Status: open
 
 ## Question
 
-Where should the cart restore saved entries and write them back after a Redux state change? The slice currently reads browser storage when it initializes and writes from each reducer. Evaluate restoring at store startup and using a store listener for writes so the reducers can be exercised without a browser.
+Milestone 3 colocates the cart slice, selectors and persistence adapter in `features/cart/stores/`. `app/store.js` restores the saved entries at initialization and registers the cart-owned listener for writes after relevant Redux changes. The current slice reads browser storage when it initializes and writes from each reducer. Define recovery and write timing for the new pure reducer and persistence adapter.
 
 Use the existing `cartCount` key and `{ id, quantity }` shape as compatibility constraints. Decide what happens when storage is unavailable, malformed, or contains a mix of valid and invalid entries. Agree on what the shopper sees if a quantity changes in memory but saving fails, and define observable checks for reload, decrementing the last unit, and clearing the cart.
 
