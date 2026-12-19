@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { Grid, Typography, IconButton } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
@@ -20,6 +20,11 @@ const ProductQuantity = ({ id, quantity }) => {
             </IconButton>
         </Grid>
     );
+};
+
+ProductQuantity.propTypes = {
+    id: PropTypes.number.isRequired,
+    quantity: PropTypes.number.isRequired,
 };
 
 export default ProductQuantity;

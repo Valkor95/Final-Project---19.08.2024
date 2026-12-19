@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { Box, Button, Card, CardActions, CardContent, CardMedia, Typography } from "@mui/material";
 import { useMediaQuery } from "@mui/material";
 import {useDispatch} from "react-redux";
@@ -61,6 +61,16 @@ const ProductCard = ({ product }) => {
             </CardActions>
         </Card>
     );
+};
+
+ProductCard.propTypes = {
+    product: PropTypes.shape({
+        id: PropTypes.number.isRequired,
+        image: PropTypes.string.isRequired,
+        title: PropTypes.string.isRequired,
+        description: PropTypes.string.isRequired,
+        price: PropTypes.number.isRequired,
+    }).isRequired,
 };
 
 export default ProductCard;

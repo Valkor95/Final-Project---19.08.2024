@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { Grid, Typography } from '@mui/material';
 
 const ProductPrice = ({ price, quantity }) => {
@@ -7,6 +7,11 @@ const ProductPrice = ({ price, quantity }) => {
             <Typography>Цена: ${price * quantity}</Typography>
         </Grid>
     );
+};
+
+ProductPrice.propTypes = {
+    price: PropTypes.number.isRequired,
+    quantity: PropTypes.number.isRequired,
 };
 
 export default ProductPrice;

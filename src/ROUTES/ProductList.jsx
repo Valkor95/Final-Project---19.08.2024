@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import {
     useGetProductsQuery,
     useLazyGetProductsByCategoryQuery
@@ -17,7 +17,7 @@ const ProductList = () => {
         if(categoriesName){
             getProductsByCategory(categoriesName)
         }
-    }, [categoriesName]);
+    }, [categoriesName, getProductsByCategory]);
 
     if(isLoadingAllProducts || isLoadingCategoryProducts) return <LoadingIndicator/>
     const productsToDisplay = categoriesName ? categoryProducts : allProducts;

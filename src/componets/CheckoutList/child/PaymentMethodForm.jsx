@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { Box, FormControl, RadioGroup, FormControlLabel, Radio, Typography } from '@mui/material';
 
 const PaymentMethodForm = ({ formik }) => (
@@ -16,5 +16,14 @@ const PaymentMethodForm = ({ formik }) => (
         </FormControl>
     </Box>
 );
+
+PaymentMethodForm.propTypes = {
+    formik: PropTypes.shape({
+        values: PropTypes.shape({
+            paymentMethod: PropTypes.string.isRequired,
+        }).isRequired,
+        handleChange: PropTypes.func.isRequired,
+    }).isRequired,
+};
 
 export default PaymentMethodForm;

@@ -1,4 +1,3 @@
-import React from 'react';
 import {Route, Routes} from "react-router-dom";
 import ProductList from "./ProductList.jsx";
 import {ROUTES} from "../utils/routes.js";

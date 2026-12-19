@@ -1,4 +1,3 @@
-import React from 'react';
 import { styled } from '@mui/material/styles';
 import { Link } from "react-router-dom";
 import { ROUTES } from "../../../utils/routes.js";
@@ -11,7 +10,7 @@ import InputBase from '@mui/material/InputBase';
 import SearchStyle from "../../../styles/MUI/Search/index.js";
 import { countCartStyle } from "../../../styles/Other/countCartStyle/index.js";
 import { useSelector } from "react-redux";
-import {cardHover, cardHoverWithoutShadow} from "../../../styles/Other/CardHover/index.js";
+import {cardHoverWithoutShadow} from "../../../styles/Other/CardHover/index.js";
 import {Box} from "@mui/material";
 
 const HeaderHome = () => {

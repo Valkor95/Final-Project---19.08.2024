@@ -1,4 +1,3 @@
-import React, {useEffect} from 'react';
 import {Link, useParams} from "react-router-dom";
 import {useGetProductByIdQuery} from "../../store/API/slices/fakeStoreApi.js";
 import {useDispatch} from "react-redux";

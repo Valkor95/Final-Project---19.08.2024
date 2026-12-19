@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { Grid } from '@mui/material';
 
 const ProductImage = ({ image, title }) => {
@@ -7,6 +7,11 @@ const ProductImage = ({ image, title }) => {
             <img src={image} alt={title} style={{ maxWidth: '100%', height: 'auto' }} />
         </Grid>
     );
+};
+
+ProductImage.propTypes = {
+    image: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
 };
 
 export default ProductImage;

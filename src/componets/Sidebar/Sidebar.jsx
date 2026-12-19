@@ -1,15 +1,10 @@
-import React, {useState} from 'react';
-import {List, ListItemButton, ListItemIcon, ListItemText, ListSubheader, Typography} from "@mui/material";
-import {
-    useGetProductsQuery,
-    useLazyGetCategoriesQuery,
-    useLazyGetProductsQuery
-} from "../../store/API/slices/fakeStoreApi.js";
+import {List, ListItemButton, ListItemText, ListSubheader, Typography} from "@mui/material";
+import {useLazyGetCategoriesQuery} from "../../store/API/slices/fakeStoreApi.js";
 import {useDispatch, useSelector} from "react-redux";
 import {toggleVisibility} from "../../store/slices/visibility.js";
 import {Link} from "react-router-dom";
 import {ROUTES} from "../../utils/routes.js";
-import {cardHover, cardHoverScale, cardHoverWithoutShadow} from "../../styles/Other/CardHover/index.js";
+import {cardHoverScale, cardHoverWithoutShadow} from "../../styles/Other/CardHover/index.js";
 
 
 const Sidebar = () => {

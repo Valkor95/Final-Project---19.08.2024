@@ -1,9 +1,9 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { Grid, TextField, Typography, Box, MenuItem } from '@mui/material';
 
 const cityOptions = ['Київ', 'Одеса', 'Харків', 'Львів', 'Кривий Ріг'];
 
-const ContactInfoForm = ({ formik, deliveryMethod, setWarehouses }) => {
+const ContactInfoForm = ({ formik, setWarehouses }) => {
     const handleCityChange = async (event) => {
         formik.setFieldValue('city', event.target.value);
 
@@ -114,6 +114,36 @@ const ContactInfoForm = ({ formik, deliveryMethod, setWarehouses }) => {
             </Grid>
         </Box>
     );
+};
+
+ContactInfoForm.propTypes = {
+    formik: PropTypes.shape({
+        values: PropTypes.shape({
+            lastName: PropTypes.string.isRequired,
+            firstName: PropTypes.string.isRequired,
+            patronymic: PropTypes.string.isRequired,
+            phone: PropTypes.string.isRequired,
+            city: PropTypes.string,
+        }).isRequired,
+        setFieldValue: PropTypes.func.isRequired,
+        handleChange: PropTypes.func.isRequired,
+        handleBlur: PropTypes.func.isRequired,
+        touched: PropTypes.shape({
+            lastName: PropTypes.bool,
+            firstName: PropTypes.bool,
+            patronymic: PropTypes.bool,
+            phone: PropTypes.bool,
+            city: PropTypes.bool,
+        }).isRequired,
+        errors: PropTypes.shape({
+            lastName: PropTypes.string,
+            firstName: PropTypes.string,
+            patronymic: PropTypes.string,
+            phone: PropTypes.string,
+            city: PropTypes.string,
+        }).isRequired,
+    }).isRequired,
+    setWarehouses: PropTypes.func.isRequired,
 };
 
 export default ContactInfoForm;

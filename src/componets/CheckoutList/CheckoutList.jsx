@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import {Button, Checkbox, FormControlLabel, Grid, Typography} from '@mui/material';
+import { useState } from 'react';
+import { Grid } from '@mui/material';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useNavigate } from 'react-router-dom';
@@ -7,7 +7,7 @@ import { ROUTES } from '../../utils/routes.js';
 import { useDispatch, useSelector } from 'react-redux';
 import { clearCart } from '../../store/slices/cartCount.js';
 import ProductList from './child/ProductList.jsx';
-import { useGetProductByIdQuery } from '../../store/API/slices/fakeStoreApi.js';
+import { useGetProductsQuery } from '../../store/API/slices/fakeStoreApi.js';
 import ContactInfoForm from './child/ContactInfoForm.jsx';
 import DeliveryMethodForm from './child/DeliveryMethodForm.jsx';
 import PaymentMethodForm from './child/PaymentMethodForm.jsx';
@@ -20,10 +20,18 @@ const CheckoutList = () => {
     const [warehouses, setWarehouses] = useState([]);
     const [deliveryMethod, setDeliveryMethod] = useState('pickup');
 
-    const productQueries = cartItems.map(item => useGetProductByIdQuery(item.id));
-    const products = productQueries.map(query => query.data);
+    const { data: products = [], isLoading } = useGetProductsQuery(undefined, {
+        skip: cartItems.length === 0,
+    });
+    const cartProducts = cartItems.map(item => ({
+        ...item,
+        product: products.find(product => product.id === item.id),
+    }));
 
-    const totalAmount = products.reduce((acc, product, i) => acc + (product ? product.price * cartItems[i].quantity : 0), 0);
+    const totalAmount = cartProducts.reduce(
+        (acc, { product, quantity }) => acc + (product ? product.price * quantity : 0),
+        0,
+    );
     const totalQuantity = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
 
@@ -80,8 +88,8 @@ const CheckoutList = () => {
         <form onSubmit={formik.handleSubmit}>
             <Grid container spacing={2}>
                 <Grid item xs={12} md={6}>
-                    <ProductList/>
-                    <ContactInfoForm formik={formik} deliveryMethod={deliveryMethod} setWarehouses={setWarehouses}/>
+                    <ProductList cartProducts={cartProducts} isLoading={isLoading}/>
+                    <ContactInfoForm formik={formik} setWarehouses={setWarehouses}/>
                     <DeliveryMethodForm formik={formik} deliveryMethod={deliveryMethod} setDeliveryMethod={setDeliveryMethod} warehouses={warehouses} />
                     <PaymentMethodForm formik={formik} />
                 </Grid>
