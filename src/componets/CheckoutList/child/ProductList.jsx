@@ -1,12 +1,9 @@
-import React from 'react';
-import {Grid, IconButton, Paper, Typography} from '@mui/material';
+import PropTypes from 'prop-types';
+import {Grid, Paper, Typography} from '@mui/material';
 import { styled } from "@mui/material/styles";
 import ProductImage from '../../CartWindow/child/ProductImage.jsx';
 import ProductTitle from '../../CartWindow/child/ProductTitle';
-import ProductQuantity from '../../CartWindow/child/ProductQuantity';
 import ProductPrice from '../../CartWindow/child/ProductPrice';
-import {useSelector} from "react-redux";
-import {useGetProductByIdQuery} from "../../../store/API/slices/fakeStoreApi.js";
 
 const Item = styled(Paper)(({ theme }) => ({
     backgroundColor: '#fff',
@@ -15,36 +12,44 @@ const Item = styled(Paper)(({ theme }) => ({
     color: theme.palette.text.secondary,
 }));
 
-const ProductList = () => {
-    const cartItems = useSelector((state) => state.cartCount.items);
-    const {data: product, isLoading} = useGetProductByIdQuery()
-
+const ProductList = ({ cartProducts, isLoading }) => {
     return (
         <>
-            {cartItems.map((cartItem) => {
-                const {data: product, isLoading} = useGetProductByIdQuery(cartItem.id);
-
+            {cartProducts.map(({ id, quantity, product }) => {
                 if (isLoading) {
-                    return <div key={cartItem.id}>Loading...</div>;
+                    return <div key={id}>Loading...</div>;
                 }
 
                 if (!product) {
-                    return <div key={cartItem.id}>Product not found</div>;
+                    return <div key={id}>Product not found</div>;
                 }
 
                 return (
-                <Item key={product.id} sx={{marginBottom: 1}}>
+                <Item key={id} sx={{marginBottom: 1}}>
                     <Grid container spacing={1} alignItems="center" justifyContent='space-evenly' sx={{marginBottom: '10px'}}>
                         <ProductImage image={product.image} title={product.title}/>
                         <ProductTitle title={product.title}/>
-                        <Typography>Количество: {cartItem.quantity}</Typography>
-                        <ProductPrice price={product.price} quantity={cartItem.quantity}/>
+                        <Typography>Количество: {quantity}</Typography>
+                        <ProductPrice price={product.price} quantity={quantity}/>
                     </Grid>
                 </Item>
                 )
             })}
         </>
     );
+};
+
+ProductList.propTypes = {
+    cartProducts: PropTypes.arrayOf(PropTypes.shape({
+        id: PropTypes.number.isRequired,
+        quantity: PropTypes.number.isRequired,
+        product: PropTypes.shape({
+            image: PropTypes.string.isRequired,
+            title: PropTypes.string.isRequired,
+            price: PropTypes.number.isRequired,
+        }),
+    }).isRequired).isRequired,
+    isLoading: PropTypes.bool.isRequired,
 };
 
 export default ProductList;

@@ -1,4 +1,3 @@
-import React from 'react';
 import CartWindow from "../componets/CartWindow/CartWindow.jsx";
 import ActionButtons from "../componets/CartWindow/child/ActionButtons.jsx";
 import {useSelector} from "react-redux";

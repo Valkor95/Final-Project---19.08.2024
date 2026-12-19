@@ -1,4 +1,3 @@
-import React from 'react';
 import CheckoutList from "../componets/CheckoutList/CheckoutList.jsx";
 
 const Checkout = () => {

@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { Grid, IconButton, Paper } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useDispatch } from 'react-redux';
@@ -36,6 +36,18 @@ const ProductItem = ({ product, cartItem }) => {
             </Grid>
         </Item>
     );
+};
+
+ProductItem.propTypes = {
+    product: PropTypes.shape({
+        image: PropTypes.string.isRequired,
+        title: PropTypes.string.isRequired,
+        price: PropTypes.number.isRequired,
+    }).isRequired,
+    cartItem: PropTypes.shape({
+        id: PropTypes.number.isRequired,
+        quantity: PropTypes.number.isRequired,
+    }).isRequired,
 };
 
 export default ProductItem;

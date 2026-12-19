@@ -1,4 +1,3 @@
-import React from 'react';
 import {Col, Container, Row} from "react-bootstrap";
 import {Link} from "react-router-dom";
 import {ROUTES} from "../../utils/routes.js";
@@ -23,7 +22,7 @@ const Footer = () => {
                         </div>
                     </Col>
                     <Col xs="auto" className='rights'>
-                        <Typography variant="body1">Developed by Hillel's Student Valeriy Korovin</Typography>
+                        <Typography variant="body1">Developed by Hillel&apos;s Student Valeriy Korovin</Typography>
                     </Col>
                     <Col xs="auto" className='socials' style={{display: 'flex',
                             alignItems: 'center',

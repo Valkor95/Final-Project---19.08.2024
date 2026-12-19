@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { Box, TextField, FormControl, RadioGroup, FormControlLabel, Radio, Typography, Select, MenuItem, InputLabel } from '@mui/material';
 
 const DeliveryMethodForm = ({ formik, deliveryMethod, setDeliveryMethod, warehouses }) => (
@@ -90,5 +90,25 @@ const DeliveryMethodForm = ({ formik, deliveryMethod, setDeliveryMethod, warehou
         )}
     </Box>
 );
+
+DeliveryMethodForm.propTypes = {
+    formik: PropTypes.shape({
+        values: PropTypes.shape({
+            receiverLastName: PropTypes.string.isRequired,
+            receiverFirstName: PropTypes.string.isRequired,
+            receiverPatronymic: PropTypes.string.isRequired,
+            receiverPhone: PropTypes.string.isRequired,
+            deliveryDate: PropTypes.string.isRequired,
+            warehouse: PropTypes.string.isRequired,
+        }).isRequired,
+        handleChange: PropTypes.func.isRequired,
+    }).isRequired,
+    deliveryMethod: PropTypes.oneOf(['pickup', 'novaPoshta']).isRequired,
+    setDeliveryMethod: PropTypes.func.isRequired,
+    warehouses: PropTypes.arrayOf(PropTypes.shape({
+        WarehouseID: PropTypes.string.isRequired,
+        Description: PropTypes.string.isRequired,
+    }).isRequired).isRequired,
+};
 
 export default DeliveryMethodForm;

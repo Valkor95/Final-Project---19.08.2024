@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { Grid } from "@mui/material";
 import ProductCard from './ProductCard.jsx';
 
@@ -11,5 +11,15 @@ const ProductGrid = ({ products }) => (
         ))}
     </Grid>
 );
+
+ProductGrid.propTypes = {
+    products: PropTypes.arrayOf(PropTypes.shape({
+        id: PropTypes.number.isRequired,
+        image: PropTypes.string.isRequired,
+        title: PropTypes.string.isRequired,
+        description: PropTypes.string.isRequired,
+        price: PropTypes.number.isRequired,
+    }).isRequired).isRequired,
+};
 
 export default ProductGrid;

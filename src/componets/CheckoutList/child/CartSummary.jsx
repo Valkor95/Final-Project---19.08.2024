@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { Box, Typography, Button, Checkbox, FormControlLabel } from '@mui/material';
 
 const CartSummary = ({ formik, totalAmount, totalQuantity }) => (
@@ -26,5 +26,22 @@ const CartSummary = ({ formik, totalAmount, totalQuantity }) => (
         </Button>
     </Box>
 );
+
+CartSummary.propTypes = {
+    formik: PropTypes.shape({
+        values: PropTypes.shape({
+            agree: PropTypes.bool.isRequired,
+        }).isRequired,
+        handleChange: PropTypes.func.isRequired,
+        touched: PropTypes.shape({
+            agree: PropTypes.bool,
+        }).isRequired,
+        errors: PropTypes.shape({
+            agree: PropTypes.string,
+        }).isRequired,
+    }).isRequired,
+    totalAmount: PropTypes.number.isRequired,
+    totalQuantity: PropTypes.number.isRequired,
+};
 
 export default CartSummary;
