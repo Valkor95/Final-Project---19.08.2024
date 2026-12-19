@@ -1,6 +1,8 @@
 # Extending the Bulletproof React storefront
 
-Add product capabilities to `src/features/` as their workflows become concrete. The first three features are `catalog`, `cart` and `checkout`. Follow the [architecture rules](BULLETPROOF_REACT_RULES.md) and the [roadmap](ROADMAP.md) when introducing more.
+Add product capabilities to `src/fb/features/` as their workflows become concrete. The first three features are `catalog`, `cart` and `checkout`. Follow the [architecture rules](BULLETPROOF_REACT_RULES.md) and the [roadmap](ROADMAP.md) when introducing more.
+
+Paths such as `features/`, `app/` and `config/` below are relative to `src/fb/`.
 
 ## Adding a feature
 

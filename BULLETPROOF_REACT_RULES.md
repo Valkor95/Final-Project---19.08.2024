@@ -1,21 +1,21 @@
 # Bulletproof React architecture rules
 
-These rules define the target architecture for this Vite storefront. They apply the [Bulletproof React project structure](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md) to the existing JavaScript, React Router, Redux Toolkit, RTK Query, MUI, and Formik/Yup stack. Follow the [migration roadmap](ROADMAP.md) to introduce them incrementally.
+These rules define the target architecture for this Vite storefront under `src/fb/`. They apply the [Bulletproof React project structure](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md) to the existing JavaScript, React Router, Redux Toolkit, RTK Query, MUI, and Formik/Yup stack. Follow the [migration roadmap](ROADMAP.md) to introduce them incrementally.
 
 ## 1. Organize by capability
 
 | Directory | Responsibility |
 | --- | --- |
-| `src/app/` | Application entry component, routes, providers, storefront layout, store configuration and composition across features |
-| `src/features/catalog/` | Categories, product queries, catalog listing, product details and product presentation |
-| `src/features/cart/` | Cart items, quantities, pricing, persistence and cart presentation |
-| `src/features/checkout/` | Contact and delivery forms, validation, warehouse lookup and order submission |
-| `src/components/` | Reusable application-wide UI and MUI primitives |
-| `src/assets/` | Global images and other static assets |
-| `src/config/` | Route paths, integration configuration and environment values |
-| `src/lib/` | Configured API infrastructure, MUI theme and generic library adapters |
-| `src/hooks/`, `src/utils/` | Application-wide hooks and pure utilities, introduced when used |
-| `src/stores/`, `src/testing/` | Global state independent of features, shared test setup and mocks, introduced when needed |
+| `src/fb/app/` | Application entry component, routes, providers, storefront layout, store configuration and composition across features |
+| `src/fb/features/catalog/` | Categories, product queries, catalog listing, product details and product presentation |
+| `src/fb/features/cart/` | Cart items, quantities, pricing, persistence and cart presentation |
+| `src/fb/features/checkout/` | Contact and delivery forms, validation, warehouse lookup and order submission |
+| `src/fb/components/` | Reusable application-wide UI and MUI primitives |
+| `src/fb/assets/` | Global images and other static assets |
+| `src/fb/config/` | Route paths, integration configuration and environment values |
+| `src/fb/lib/` | Configured API infrastructure, MUI theme and generic library adapters |
+| `src/fb/hooks/`, `src/fb/utils/` | Application-wide hooks and pure utilities, introduced when used |
+| `src/fb/stores/`, `src/fb/testing/` | Global state independent of features, shared test setup and mocks, introduced when needed |
 
 Create folders within a feature as code needs them. Typical folders are `api/`, `components/`, `hooks/`, `stores/`, `utils/` and `assets/`. Keep one-off helpers and styles beside their consumers. Use feature-owned files for business rules, even if multiple screens use them. Add future capabilities under `features/` using the same rules in [MODULE_EXPANSION_PLAN.md](MODULE_EXPANSION_PLAN.md).
 
@@ -34,7 +34,7 @@ app ──────► features ──────► common root directories
 - Import the defining file directly across features' interfaces from `app/` and across common directories. Use relative imports inside a feature. Export the functions, hooks and components intended for callers from their own files. Avoid feature-wide `index.js` barrels and wildcard re-exports.
 - Standardize `@/` to resolve to `src/` in both Vite and `jsconfig.json` during the migration. The existing alias currently resolves to the repository root. Update affected import paths in the same milestone.
 
-For example, the catalog route imports `ProductGrid` from `@/features/catalog/components/ProductGrid.jsx` and the `addToCart` action from `@/features/cart/stores/cartCount.js`. It passes an `onAddToCart` callback to the grid. Catalog components only need the callback. A checkout route can likewise supply cart lines, totals and an order confirmation callback to a checkout form.
+Paths such as `app/`, `features/` and `lib/` in these rules are relative to `src/fb/`. For example, the catalog route imports `ProductGrid` from `@/fb/features/catalog/components/ProductGrid.jsx` and the `addToCart` action from `@/fb/features/cart/stores/cartCount.js`. It passes an `onAddToCart` callback to the grid. Catalog components only need the callback. A checkout route can likewise supply cart lines, totals and an order confirmation callback to a checkout form.
 
 ## 3. Keep state with its owner
 

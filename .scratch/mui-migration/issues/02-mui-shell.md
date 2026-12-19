@@ -6,7 +6,7 @@ Blocked by: 01
 
 ## Migration context
 
-Place the shell in `app/layout/` and its global MUI theme in `lib/theme.js`. Register the theme in `app/AppProvider.jsx`. Let the app compose category navigation and cart count, initially through legacy adapters and then through the new catalog and cart features. Keep common controls in `components/` when they have independent reuse. See the [architecture rules](../../../BULLETPROOF_REACT_RULES.md).
+Place the shell in `src/fb/app/layout/` and its global MUI theme in `src/fb/lib/theme.js`. Register the theme in `src/fb/app/AppProvider.jsx`. Let the app compose category navigation and cart count, initially through legacy adapters and then through the new catalog and cart features. Keep common controls in `src/fb/components/` when they have independent reuse. See the [architecture rules](../../../BULLETPROOF_REACT_RULES.md).
 
 ## Question
 

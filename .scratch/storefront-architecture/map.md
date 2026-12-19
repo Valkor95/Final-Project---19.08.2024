@@ -15,8 +15,8 @@ Implement independent catalog, cart and checkout features with app-level composi
 
 ## Decisions so far
 
-- Adopt `app/`, `features/` and common root directories as specified in the architecture rules. Compose catalog, cart and checkout through app routes and hooks, with direct file imports and no feature-to-feature imports.
-- Keep React Router, Redux Toolkit, RTK Query and Formik/Yup for the migration. Configure the FakeStore RTK Query base once in `lib/` and declare endpoints within their owning features.
+- Adopt `src/fb/app/`, `src/fb/features/` and common root directories as specified in the architecture rules. Compose catalog, cart and checkout through app routes and hooks, with direct file imports and no feature-to-feature imports.
+- Keep React Router, Redux Toolkit, RTK Query and Formik/Yup for the migration. Configure the FakeStore RTK Query base once in `src/fb/lib/` and declare endpoints within their owning features.
 
 ## Open issues
 

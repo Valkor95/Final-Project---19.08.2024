@@ -6,7 +6,7 @@ Blocked by: 02, 03 and roadmap milestones 2–4
 
 ## Migration context
 
-Milestone 5 removes the old styles after the new app layout and all migrated feature views have been verified. Audit the final `app/`, `features/` and common root directories as well as any remaining legacy paths. See the [migration roadmap](../../../ROADMAP.md).
+Milestone 5 removes the old styles after the new app layout and all migrated feature views have been verified. Audit the final `src/fb/app/`, `src/fb/features/` and common root directories as well as any remaining legacy paths. See the [migration roadmap](../../../ROADMAP.md).
 
 ## Question
 

@@ -4,7 +4,7 @@ Label: wayfinder:map
 
 ## Destination
 
-Replace remaining Bootstrap markup and styles with the MUI components already used in the storefront. Place the app shell in `src/app/layout/`, shared MUI configuration in `src/lib/theme.js`, common reusable UI in `src/components/`, and capability-specific views in `src/features/`. Follow the [architecture rules](../../BULLETPROOF_REACT_RULES.md) and [roadmap](../../ROADMAP.md).
+Replace remaining Bootstrap markup and styles with the MUI components already used in the storefront. Place the app shell in `src/fb/app/layout/`, shared MUI configuration in `src/fb/lib/theme.js`, common reusable UI in `src/fb/components/`, and capability-specific views in `src/fb/features/`. Follow the [architecture rules](../../BULLETPROOF_REACT_RULES.md) and [roadmap](../../ROADMAP.md).
 
 ## Notes
 
@@ -16,7 +16,7 @@ Replace remaining Bootstrap markup and styles with the MUI components already us
 
 ## Decisions so far
 
-- Place app-specific layout in `app/layout/` and feature-owned views in their respective features. Theme and generally reusable controls live in common root directories. Retire Bootstrap in milestone 5.
+- Place app-specific layout in `src/fb/app/layout/` and feature-owned views in their respective features. Theme and generally reusable controls live in common root directories. Retire Bootstrap in milestone 5.
 
 ## Open issues
 
