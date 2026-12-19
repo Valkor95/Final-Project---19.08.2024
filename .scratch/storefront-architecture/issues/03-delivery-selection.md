@@ -5,7 +5,7 @@ Status: open
 
 ## Migration context
 
-Milestone 4 moves warehouse requests into `features/checkout/api/getWarehouses.js`, request coordination into `features/checkout/hooks/useWarehouses.js` and form rendering into `features/checkout/components/`. Keep the existing integration contract and coordinate selection validity within checkout. See the [architecture rules](../../../BULLETPROOF_REACT_RULES.md).
+Milestone 4 moves warehouse requests into `src/fb/features/checkout/api/getWarehouses.js`, request coordination into `src/fb/features/checkout/hooks/useWarehouses.js` and form rendering into `src/fb/features/checkout/components/`. Keep the existing integration contract and coordinate selection validity within checkout. See the [architecture rules](../../../BULLETPROOF_REACT_RULES.md).
 
 ## Question
 

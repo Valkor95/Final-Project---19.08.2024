@@ -8,7 +8,7 @@ This repository is a Vite React storefront undergoing the migration described in
 
 Follow [BULLETPROOF_REACT_RULES.md](../BULLETPROOF_REACT_RULES.md) for all new and migrated code.
 
-- Organize business capabilities under `src/features/` (`catalog`, `cart`, `checkout`) and compose them under `src/app/`. Use top-level `components/`, `config/`, `lib/`, `assets/` and other common directories as needed.
+- Organize business capabilities under `src/fb/features/` (`catalog`, `cart`, `checkout`) and compose them under `src/fb/app/`. Use `components/`, `config/`, `lib/`, `assets/` and other common directories under `src/fb/` as needed.
 - Features depend on their own files and common root modules. Compose across features in app routes or providers. Import defining files directly, using relative imports within a feature and the source alias after milestone 1 configures it.
 - Keep MUI views focused on rendering and interactions, colocate business rules and requests with their owning feature, and register feature stores and query infrastructure in app composition.
 - Migrate one working flow at a time, preserving routes, integration contracts and saved carts. Track temporary legacy dependencies in the roadmap and remove them at their assigned milestones.

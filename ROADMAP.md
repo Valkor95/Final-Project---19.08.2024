@@ -9,39 +9,40 @@ Migrate the storefront by capability using the [Bulletproof React architecture r
 ```text
 src/
   main.jsx
-  app/
-    App.jsx
-    AppProvider.jsx
-    AppRoutes.jsx
-    store.js
-    layout/
-    routes/
-    hooks/
-  assets/
-    logo.png
-  components/             # as common UI is extracted
-  config/
-    api.js
-    routes.js
-  features/
-    catalog/
-      api/
-      components/
-    cart/
-      components/
-      stores/
-      utils/
-    checkout/
-      api/
-      components/
+  fb/
+    app/
+      App.jsx
+      AppProvider.jsx
+      AppRoutes.jsx
+      store.js
+      layout/
+      routes/
       hooks/
-      utils/
-  lib/
-    fakeStoreApi.js
-    theme.js
+    assets/
+      logo.png
+    components/             # as common UI is extracted
+    config/
+      api.js
+      routes.js
+    features/
+      catalog/
+        api/
+        components/
+      cart/
+        components/
+        stores/
+        utils/
+      checkout/
+        api/
+        components/
+        hooks/
+        utils/
+    lib/
+      fakeStoreApi.js
+      theme.js
 ```
 
-This is the target structure, with common folders and feature-specific subfolders created as their code is introduced. See [feature expansion](MODULE_EXPANSION_PLAN.md) for future capabilities. The app composes independent features, which can depend on common root modules. Imports use defining files directly.
+Paths such as `app/`, `features/`, `config/` and `lib/` in the milestones are relative to `src/fb/`. This is the target structure, with common folders and feature-specific subfolders created as their code is introduced. See [feature expansion](MODULE_EXPANSION_PLAN.md) for future capabilities. The app composes independent features, which can depend on common root modules. Imports use defining files directly.
 
 ## Migration milestones
 
@@ -55,7 +56,7 @@ Initial command baseline (2026-12-19)
 
 - [ ] Capture build and lint results and desktop/mobile screenshots of the existing workflows. Record known checkout hook violations. See [visual baseline](.scratch/mui-migration/issues/01-visual-baseline.md).
 - [x] Create the initial directory scaffold in `src/fb/` and remove the empty `src/fsd/` scaffold.
-- [ ] Establish app composition, configuration, assets and shared MUI infrastructure. Move the main app, routes, provider composition and layout. Keep `src/main.jsx` as the Vite bootstrap. Align the `@/` alias in `vite.config.js` and `jsconfig.json` with `src/` and update any callers.
+- [ ] Establish app composition, configuration, assets and shared MUI infrastructure. Move the main app, routes, provider composition and layout. Keep `src/main.jsx` as the Vite bootstrap. Align the `@/` alias in `vite.config.js` and `jsconfig.json` with `src/` and update any callers. Imports into the new structure then use `@/fb/` as the prefix.
 - [ ] Replace shell layout and Bootstrap controls with MUI. Put category selection and the cart count behind shell props/callbacks so the app can initially adapt legacy imports and later wire the owning features. Verify navigation, keyboard focus, landmarks and narrow layouts. See [MUI shell](.scratch/mui-migration/issues/02-mui-shell.md).
 
 ### 2. Catalog
@@ -84,7 +85,7 @@ Initial command baseline (2026-12-19)
 
 ## File migration inventory
 
-All paths in this table are relative to `src/` unless otherwise specified. Multiple legacy files can be merged when they implement the same responsibility. The final destinations below cover every tracked legacy source file and placeholder. Introduce new helpers and components alongside the work that needs them.
+Current paths in this table are relative to `src/`. Planned destination paths are relative to `src/fb/` unless otherwise specified. `src/main.jsx` remains the Vite entry point. Multiple legacy files can be merged when they implement the same responsibility. The final destinations below cover every tracked legacy source file and placeholder. Introduce new helpers and components alongside the work that needs them.
 
 | Current path | Planned destination or action | Milestone |
 | --- | --- | --- |
