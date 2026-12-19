@@ -4,6 +4,10 @@ Type: prototype
 Status: open
 Blocked by: 01
 
+## Migration context
+
+Place the shell in `app/layout/` and its global MUI theme in `lib/theme.js`. Register the theme in `app/AppProvider.jsx`. Let the app compose category navigation and cart count, initially through legacy adapters and then through the new catalog and cart features. Keep common controls in `components/` when they have independent reuse. See the [architecture rules](../../../BULLETPROOF_REACT_RULES.md).
+
 ## Question
 
 Which layout preserves the desktop shell and makes category navigation usable at narrow widths? Compare a collapsible section with a temporary drawer, using the same category links and a keyboard-operable trigger. Agree on the behavior for opening, closing, choosing a category, and restoring focus if the navigation opens in a drawer.

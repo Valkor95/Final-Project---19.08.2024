@@ -1,21 +1,23 @@
-# Plan for an extensible modular storefront
+# Extending the Bulletproof React storefront
 
-## Direction
+Add product capabilities to `src/features/` as their workflows become concrete. The first three features are `catalog`, `cart` and `checkout`. Follow the [architecture rules](BULLETPROOF_REACT_RULES.md) and the [roadmap](ROADMAP.md) when introducing more.
 
-Keep one React app and organize it by product capability. Treat `catalog`, `cart`, and `checkout` as the first modules. Future capabilities such as accounts, wishlists, or order history can join the same structure when they have a real workflow to own.
+## Adding a feature
 
-## Architecture rules
+1. Define the capability, the data it owns, and the operations callers need.
+2. Create the feature directory and add `components/`, `api/`, `hooks/`, `stores/` or `utils/` as the implementation requires. Keep feature-specific files together.
+3. Export the necessary operations and components from their defining files. Use them directly from an app route or provider.
+4. Register any reducers, query endpoints and routes through app composition. Reuse common UI, configuration and configured infrastructure through root directories.
+5. Compose integrations with other capabilities in `app/` using explicit callbacks, values or children. Verify the new flow and audit its imports.
 
-- Use `src/app/` for routing, providers, store setup, and workflows that connect modules. Use `src/modules/` for business capabilities and `src/shared/` for reusable MUI components, theming, and generic infrastructure.
-- Start each module with a flat folder and an explicit `index.js` for exports used by the app. Add `ui/`, `model/`, or `api/` as the module grows. Keep React views focused on rendering and events. Put business rules, requests, and persistence in the modules that own them.
-- Compose modules at the route boundary through their public exports. For example, the checkout route can read cart lines and totals from the cart module and pass them to checkout. Cart owns its state and calculations. Checkout owns form validation and submission. Module internals and business rules stay outside `shared`.
+## Example of future expansion
 
-## Roadmap changes
+If order history becomes a real requirement, introduce `features/orders/` with order queries, a history component and the hooks that support it. Add a route under `app/routes/` that uses the orders feature. Add a route path in `config/routes.js`. If displaying product information requires catalog data, the app route can read the catalog feature and pass the needed values to the orders component. Order rules remain in `features/orders/`.
 
-- Update [ROADMAP.md](ROADMAP.md) to describe an open-ended module structure and replace the proposed `src/features/` path with `src/modules/`. Keep the existing MUI migration sequence and the commitments to preserve routes, saved carts, and shopping flows.
-- Create future modules when their workflows are defined. If staff or seller workflows materialize, start with a distinct route area in the same app. Revisit the app boundary if those workflows need independent deployment or their own release cycle.
+Accounts, wishlists and seller workflows can follow the same pattern. Staff or seller experiences can start as a distinct set of app routes. Reassess deployment boundaries if independent release cycles or deployment requirements arise.
 
 ## Acceptance checks
 
-- Use a hypothetical `orders` module to check that a new route can be registered through the app without changing catalog or cart internals or putting order logic in `shared`.
-- During the first migration, run lint and build, then verify catalog navigation, cart persistence and totals, and checkout success, failure, and retry. Check the main flows on desktop, mobile, and keyboard.
+- A new feature can be added through its own directory and app composition, with no feature-to-feature imports or dependency cycles.
+- Common modules remain usable independently of business features.
+- Existing catalog navigation, cart persistence, totals and checkout flows continue to work. Run lint, build and the relevant desktop, mobile and keyboard checks.

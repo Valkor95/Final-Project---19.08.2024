@@ -2,7 +2,11 @@
 
 Type: grilling
 Status: open
-Blocked by: 01, 03
+Blocked by: 01, 02, 03
+
+## Migration context
+
+Milestone 4 places the order mutation in `features/checkout/api/submitOrder.js` and wraps form orchestration in a checkout-owned hook. `app/routes/CheckoutRoute.jsx` supplies a callback that reads the current cart snapshot at submission and handles confirmed success through cart actions and navigation. The checkout feature owns validation, payload construction and request outcomes. The confirmation callback carries the submitted entries so the app can coordinate cart changes. See the [architecture rules](../../../BULLETPROOF_REACT_RULES.md).
 
 ## Question
 

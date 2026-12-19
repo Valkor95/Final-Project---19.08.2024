@@ -3,6 +3,10 @@
 Type: grilling
 Status: open
 
+## Migration context
+
+Milestone 4 moves warehouse requests into `features/checkout/api/getWarehouses.js`, request coordination into `features/checkout/hooks/useWarehouses.js` and form rendering into `features/checkout/components/`. Keep the existing integration contract and coordinate selection validity within checkout. See the [architecture rules](../../../BULLETPROOF_REACT_RULES.md).
+
 ## Question
 
 Which fields does checkout require for pickup and Nova Poshta delivery, and when does a warehouse selection stop being valid? Today the contact form requests warehouses when the city changes, and the parent keeps delivery method and warehouse options separately from the form values.

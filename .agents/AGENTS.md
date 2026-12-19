@@ -2,7 +2,16 @@
 
 ## Project Structure & Module Organization
 
-This repository is a Vite React storefront. Application entry points are `src/main.jsx` and `src/App.jsx`; route pages live in `src/ROUTES/`. Reusable UI is under `src/componets/` (preserve this existing directory spelling), Redux Toolkit setup and API slices are in `src/store/`, shared route/API helpers are in `src/utils/`, styles are in `src/styles/`, and images are in `src/img/`. There is no separate test directory. Keep new code near the feature it supports and avoid committing generated `dist/` output or `node_modules/`.
+This repository is a Vite React storefront undergoing the migration described in [ROADMAP.md](../ROADMAP.md). Until the relevant milestone is complete, existing files may live in `src/ROUTES/`, `src/componets/`, `src/store/`, `src/utils/`, `src/styles/` and `src/img/`. The roadmap maps these files to their final destinations. `src/main.jsx` is the Vite entry point. Avoid committing generated `dist/` output or `node_modules/`.
+
+## Architecture Direction
+
+Follow [BULLETPROOF_REACT_RULES.md](../BULLETPROOF_REACT_RULES.md) for all new and migrated code.
+
+- Organize business capabilities under `src/features/` (`catalog`, `cart`, `checkout`) and compose them under `src/app/`. Use top-level `components/`, `config/`, `lib/`, `assets/` and other common directories as needed.
+- Features depend on their own files and common root modules. Compose across features in app routes or providers. Import defining files directly, using relative imports within a feature and the source alias after milestone 1 configures it.
+- Keep MUI views focused on rendering and interactions, colocate business rules and requests with their owning feature, and register feature stores and query infrastructure in app composition.
+- Migrate one working flow at a time, preserving routes, integration contracts and saved carts. Track temporary legacy dependencies in the roadmap and remove them at their assigned milestones.
 
 ## Build, Test, and Development Commands
 

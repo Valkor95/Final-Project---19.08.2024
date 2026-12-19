@@ -44,3 +44,13 @@ https://fakestoreapi.com/docs
 https://novapost.com/en-ro/for-business/api/
 https://api.novapost.pl/developers/index.html#overview
 https://developers.novaposhta.ua/
+
+## Architecture migration
+
+The planned architecture follows [Bulletproof React](https://github.com/alan2207/bulletproof-react).
+
+- [Architecture rules](BULLETPROOF_REACT_RULES.md)
+- [Migration roadmap and file inventory](ROADMAP.md)
+- [Adding future features](MODULE_EXPANSION_PLAN.md)
+- [Cart and checkout migration decisions](.scratch/storefront-architecture/map.md)
+- [MUI migration decisions](.scratch/mui-migration/map.md)

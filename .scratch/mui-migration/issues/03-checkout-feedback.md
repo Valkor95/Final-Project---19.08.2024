@@ -3,6 +3,10 @@
 Type: grilling
 Status: open
 
+## Migration context
+
+Milestone 4 moves form messages and order submission status into `features/checkout/`. The `app/routes/CheckoutRoute.jsx` coordinates cart data and order confirmation, and app-level feedback persists when the route changes. Checkout receives data and callbacks through its interface. See the [architecture rules](../../../BULLETPROOF_REACT_RULES.md).
+
 ## Question
 
 How should the existing MUI checkout form show an unavailable cart entry, a warehouse lookup problem, a pending order, a failed order and a confirmed success? Decide which messages belong next to a field or button and how a success notification remains visible after returning home.
