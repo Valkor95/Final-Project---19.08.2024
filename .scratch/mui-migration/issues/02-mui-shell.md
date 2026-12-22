@@ -1,17 +1,27 @@
-# Choose the MUI layout for the storefront
+# MUI storefront layout
 
-Type: prototype
-Status: open
-Blocked by: 01
+Status: complete (2026-12-22)
 
-## Migration context
+## Layout decision
 
-Place the shell in `src/fb/app/layout/` and its global MUI theme in `src/fb/lib/theme.js`. Register the theme in `src/fb/app/AppProvider.jsx`. Let the app compose category navigation and cart count, initially through legacy adapters and then through the new catalog and cart features. Keep common controls in `src/fb/components/` when they have independent reuse. See the [architecture rules](../../../BULLETPROOF_REACT_RULES.md).
+The [layout](../../../src/fb/app/layout/StorefrontLayout.jsx) uses one MUI Container and a responsive
+Stack. Header, category navigation, main and footer keep the same reading order on every route.
+The [theme](../../../src/fb/lib/theme.js) defines the gray surfaces, primary badge color, typography
+and focus styling. The header keeps the search field read-only until search is implemented.
 
-## Question
+The [category menu](../../../src/fb/app/layout/CategoryMenu.jsx) owns its open state and requests
+categories on demand. Both variants use the same [category links](../../../src/componets/Sidebar/Sidebar.jsx).
 
-Which layout preserves the desktop shell and makes category navigation usable at narrow widths? Compare a collapsible section with a temporary drawer, using the same category links and a keyboard-operable trigger. Agree on the behavior for opening, closing, choosing a category, and restoring focus if the navigation opens in a drawer.
+- At 900 px and above, Categories toggles a list in the left column. It stays open when a category
+  is selected so the shopper can switch categories without reopening it.
+- Below 900 px, an inline list would push products down when expanded. A temporary drawer keeps
+  the page position and uses the full content width when closed. Enter or Space opens it. Escape,
+  the close button, the backdrop or a selection closes it and restores focus to the trigger.
 
-Use MUI `Container` for width, `Box` or `Stack` for responsive layout, and `Badge` for the cart count as candidates. Compare them against [Agree on the visual and keyboard baseline](01-visual-baseline.md). Identify which spacing and colors belong in the shared theme and keep one visible main content landmark. The outcome should give the eventual refactor a clear replacement for the nested layout and Bootstrap utility classes.
+## Verification
 
-Evidence: [layout](../../../src/App.jsx), [base template](../../../src/componets/BaseTemplate/BaseTemplate.jsx), [header](../../../src/componets/Headers/HeaderHome/HeaderHome.jsx), [footer](../../../src/componets/Footers/Footer.jsx), and [categories](../../../src/componets/Sidebar/Sidebar.jsx).
+Compare with the [original screenshots and keyboard paths](01-visual-baseline.md) using the same
+cart and catalog. Chromium checks covered both baseline widths, direct product links, the category
+trigger, Electronics selection, mobile Escape and focus restoration, adding a product, changing
+quantity, entering checkout and tabbing through the initial form. Delivery and order submission
+were excluded. Bootstrap stylesheets and packages remain for the [final cleanup](04-bootstrap-removal.md).

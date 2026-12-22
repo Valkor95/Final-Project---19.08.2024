@@ -1,8 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import CircularProgress from '@mui/material/CircularProgress';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
+
+import { Box, CircularProgress, Typography } from '@mui/material';
 
 function CircularWithValueLabel() {
     const [progress, setProgress] = React.useState(10);

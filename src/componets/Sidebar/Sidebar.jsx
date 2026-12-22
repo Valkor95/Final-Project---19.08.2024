@@ -1,69 +1,47 @@
-import {List, ListItemButton, ListItemText, ListSubheader, Typography} from "@mui/material";
-import {useLazyGetCategoriesQuery} from "../../store/API/slices/fakeStoreApi.js";
-import {useDispatch, useSelector} from "react-redux";
-import {toggleVisibility} from "../../store/slices/visibility.js";
-import {Link} from "react-router-dom";
-import {ROUTES} from "../../utils/routes.js";
-import {cardHoverScale, cardHoverWithoutShadow} from "../../styles/Other/CardHover/index.js";
+import PropTypes from 'prop-types';
+import { NavLink } from 'react-router-dom';
 
+import { Button, List, ListItemButton, Typography } from '@mui/material';
 
-const Sidebar = () => {
-    const dispatch = useDispatch();
-    const isVisible = useSelector((state) => state.visibility.isVisible)
+import { ROUTES } from '@/fb/config/routes.js';
 
-    const [trigger, {data:categories, isLoading}] = useLazyGetCategoriesQuery()
+const Sidebar = ({ categories = [], loading, error, onRetry, onSelect }) => {
+  if (loading) return <Typography role="status">Loading categories…</Typography>;
+  if (error) return <Button onClick={onRetry}>Retry loading categories</Button>;
 
-
-    const handleSubheaderClick = () => {
-        if(categories){
-            dispatch(toggleVisibility());
-        } else{
-            trigger();
-            dispatch(toggleVisibility(true))
-        }
-    }
-
-    if(isLoading) return <Typography variant='body'>Loading...</Typography>
-    return (
-        <List
-            sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}
-            component="nav"
-            aria-labelledby="nested-list-subheader"
-            subheader={
-                <ListSubheader
-                    component="div"
-                    id="nested-list-subheader"
-                    onClick={handleSubheaderClick}
-                    style={{ cursor: 'pointer' }}
-                    sx={cardHoverWithoutShadow}
-              >
-                    CATEGORIES
-                </ListSubheader>
-            }
+  return (
+    <List
+      component="div"
+      sx={{ '& .active': { bgcolor: 'action.selected' }, overflowWrap: 'anywhere' }}
+    >
+      {categories.map(category => (
+        <ListItemButton
+          key={category}
+          component={NavLink}
+          to={`${ROUTES.CATEGORY}/${encodeURIComponent(category)}`}
+          onClick={onSelect}
         >
-            {isVisible && categories && categories.map((category) => (
-                <Link
-                    key={category}
-                    to={`${ROUTES.CATEGORY}/${category}`}
-                    style={{ textDecoration: 'none', color: 'inherit' }}>
-                <ListItemButton
-                    key={category}
-                    sx={cardHoverScale}
-                >
-                    <ListItemText primary={category.charAt(0).toUpperCase() + category.slice(1)} />
-                </ListItemButton>
-                </Link>
-            ))}
-            { isVisible && categories && (
-                <Link to={ROUTES.HOME} style={{ textDecoration: 'none', color: 'inherit' }}>
-                    <ListItemButton sx={cardHoverScale}>
-                        <ListItemText primary='All' />
-                    </ListItemButton>
-                </Link>
-                )}
+          {category.charAt(0).toUpperCase() + category.slice(1)}
+        </ListItemButton>
+      ))}
+      <ListItemButton
+        component={NavLink}
+        to={ROUTES.HOME}
+        end
+        onClick={onSelect}
+      >
+        All
+      </ListItemButton>
+    </List>
+  );
+};
 
-        </List>
-    );
+Sidebar.propTypes = {
+  categories: PropTypes.arrayOf(PropTypes.string),
+  loading: PropTypes.bool.isRequired,
+  error: PropTypes.bool.isRequired,
+  onRetry: PropTypes.func.isRequired,
+  onSelect: PropTypes.func,
 };
 
 export default Sidebar;

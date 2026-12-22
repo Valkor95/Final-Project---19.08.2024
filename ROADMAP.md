@@ -1,6 +1,8 @@
 # Bulletproof React storefront migration roadmap
 
-**Status:** Planned. The initial Bulletproof React directory scaffold now exists under `src/fb/`, including the illustrative `features/auth/` directories. The empty `src/fsd/` scaffold has been removed. The file map describes the target state for the code, which is still in its legacy locations.
+**Status:** Milestone 1 complete. The [MUI shell](src/fb/app/layout/StorefrontLayout.jsx) is in place. Catalog migration is next.
+
+The app adapts the category links and route views from `src/componets/` and registers the FakeStore API and cart reducer from `src/store/`. Move those dependencies into their owning modules in milestones 2–4. Bootstrap stylesheets and packages remain until the milestone 5 audit.
 
 Migrate the storefront by capability using the [Bulletproof React architecture rules](BULLETPROOF_REACT_RULES.md). Keep the established JavaScript, React Router, Redux Toolkit, RTK Query, MUI and Formik/Yup stack. Preserve the shopping flows, existing URLs, saved cart and integration contracts. Complete the MUI migration and reliability fixes as part of the same staged work.
 
@@ -48,27 +50,34 @@ Paths such as `app/`, `features/`, `config/` and `lib/` in the milestones are re
 
 ### 1. Baseline and app shell
 
-Initial command baseline (2026-12-19)
+Storefront baseline (2026-12-22, `41f8963`)
 
-- `npm run build` passes. Vite reports a chunk larger than 500 kB after minification.
-- `npm run lint` fails with 171 errors and 2 warnings, including unused imports/variables, missing PropTypes, two hook calls inside callbacks in checkout, and two missing effect dependencies.
-- Capture visual and keyboard evidence during implementation to complete the baseline.
+- `npm run build` passes. Vite reports a 533.49 kB minified JavaScript chunk (171.51 kB gzip), above its 500 kB warning threshold.
+- `npm run lint` passes with zero errors or warnings, down from 171 errors and 2 warnings on 2026-12-19. Commit `f12ce29` removed the two `useGetProductByIdQuery` calls inside map callbacks in `CheckoutList.jsx` and its child `ProductList.jsx`. Checkout now queries the catalog at the top level.
+- All five routes overflow at 390 px and Tab skips Categories at both tested widths.
 
-- [ ] Capture build and lint results and desktop/mobile screenshots of the existing workflows. Record known checkout hook violations. See [visual baseline](.scratch/mui-migration/issues/01-visual-baseline.md).
+- [x] Record build, lint, checkout hook history, desktop/mobile screenshots and [keyboard observations](.scratch/mui-migration/issues/01-visual-baseline.md).
 - [x] Create the initial directory scaffold in `src/fb/` and remove the empty `src/fsd/` scaffold.
-- [ ] Establish app composition, configuration, assets and shared MUI infrastructure. Move the main app, routes, provider composition and layout. Keep `src/main.jsx` as the Vite bootstrap. Align the `@/` alias in `vite.config.js` and `jsconfig.json` with `src/` and update any callers. Imports into the new structure then use `@/fb/` as the prefix.
-- [ ] Replace shell layout and Bootstrap controls with MUI. Put category selection and the cart count behind shell props/callbacks so the app can initially adapt legacy imports and later wire the owning features. Verify navigation, keyboard focus, landmarks and narrow layouts. See [MUI shell](.scratch/mui-migration/issues/02-mui-shell.md).
+- [x] Mount [AppProvider](src/fb/app/AppProvider.jsx) and the app from `src/main.jsx`. Move route composition, layout, store, route constants, logo and shared styles into `src/fb/`. Configure the MUI theme and align `@/` with `src/` in Vite and `jsconfig.json`.
+- [x] Replace the shell layout and Bootstrap controls with MUI. Supply the cart count and category menu through layout props. Keep menu visibility local. See the [layout decision and keyboard checks](.scratch/mui-migration/issues/02-mui-shell.md).
+
+MUI shell verification (2026-12-22)
+
+- Lint and production build pass. The JavaScript chunk is 552.39 kB (177.06 kB gzip), above the 500 kB warning threshold.
+- Chromium loaded all five routes with no horizontal page overflow at 320, 390, 768, 1024 and 1440 px. At both baseline widths, each route had one header, navigation, main and footer.
+- Verified keyboard access to categories, mobile drawer focus restoration, product addition, cart badge changes (2 → 3 → 2), checkout navigation and focus through the initial form.
 
 ### 2. Catalog
 
 - [ ] Move FakeStore base configuration to `config/api.js` and the RTK Query instance to `lib/fakeStoreApi.js`. Move product and category endpoint declarations and hooks to `features/catalog/api/` using endpoint injection. Preserve `fakeStoreApi` registration and caching behavior.
 - [ ] Move category navigation, product grid, cards, detail and loading/empty views into `features/catalog/components/`. Wire route parameters and query results through `app/routes/` or catalog-owned hooks. The app supplies cart addition callbacks, using the legacy cart action until milestone 3.
+- [ ] Correct the existing Back to menu handler in `CardPage.jsx`, which also adds a product to the cart. Verify that only Add to Cart changes quantity on the detail page.
 - [ ] Verify category navigation, direct product links, pricing and loading, empty and error states, and add to cart. Retire the migrated catalog paths and adapters.
 
 ### 3. Cart and checkout data
 
 - [ ] Move cart state, selectors, pure pricing and persistence into `features/cart/`. Restore saved carts at app store initialization and register the persistence listener. See [saved cart recovery](.scratch/storefront-architecture/issues/02-cart-persistence.md).
-- [ ] Build the cart read composition in `app/hooks/useCartDetails.js`. Use one full-catalog query and cart items to derive availability, quantity and pricing through the cart feature. Supply the same result to cart and the legacy checkout route during the transition. Remove sequential product requests and both query hooks inside loops. See [cart pricing](.scratch/storefront-architecture/issues/01-cart-pricing.md).
+- [ ] Build the cart read composition in `app/hooks/useCartDetails.js`. Use one full-catalog query and cart items to derive availability, quantity and pricing through the cart feature. Supply the same result to cart and the legacy checkout route during the transition. Keep product queries outside loops and verify that no sequential product requests return. See [cart pricing](.scratch/storefront-architecture/issues/01-cart-pricing.md).
 - [ ] Move cart components, wire cart actions through the app and update checkout to consume cart data via props or a composed cart preview. Make unavailable entries removable and block checkout while required prices are missing. Verify reload, quantity changes, last-item removal, clear cart and total consistency.
 
 ### 4. Checkout
@@ -85,9 +94,9 @@ Initial command baseline (2026-12-19)
 
 ## File migration inventory
 
-Current paths in this table are relative to `src/`. Planned destination paths are relative to `src/fb/` unless otherwise specified. `src/main.jsx` remains the Vite entry point. Multiple legacy files can be merged when they implement the same responsibility. The final destinations below cover every tracked legacy source file and placeholder. Introduce new helpers and components alongside the work that needs them.
+Original paths in this table are relative to `src/`. Planned destination paths are relative to `src/fb/` unless otherwise specified. `src/main.jsx` remains the Vite entry point. Multiple legacy files can be merged when they implement the same responsibility. The final destinations below cover every tracked legacy source file and placeholder. Introduce new helpers and components alongside the work that needs them.
 
-| Current path | Planned destination or action | Milestone |
+| Original path | Planned destination or action | Milestone |
 | --- | --- | --- |
 | `main.jsx` | Keep entry point and mount `app/AppProvider.jsx` and `app/App.jsx` | 1, 5 |
 | `App.jsx` | `app/App.jsx`, extract `app/layout/StorefrontLayout.jsx` | 1 |
@@ -96,7 +105,7 @@ Current paths in this table are relative to `src/`. Planned destination paths ar
 | `ROUTES/CardProduct.jsx` | `app/routes/ProductRoute.jsx` | 1, 2 |
 | `ROUTES/Cart.jsx` | `app/routes/CartRoute.jsx` | 1, 3 |
 | `ROUTES/Checkout.jsx` | `app/routes/CheckoutRoute.jsx` | 1, 3, 4 |
-| `componets/BaseTemplate/BaseTemplate.jsx` | `app/layout/BaseTemplate.jsx` or merge trivial wrapper into layout | 1 |
+| `componets/BaseTemplate/BaseTemplate.jsx` | Merged into `app/layout/StorefrontLayout.jsx` | 1 |
 | `componets/Headers/HeaderHome/HeaderHome.jsx` | `app/layout/Header.jsx` | 1, 3 |
 | `componets/Footers/Footer.jsx` | `app/layout/Footer.jsx` | 1 |
 | `componets/Sidebar/Sidebar.jsx` | `features/catalog/components/CategoryNavigation.jsx` | 1, 2 |
@@ -121,7 +130,7 @@ Current paths in this table are relative to `src/`. Planned destination paths ar
 | `store/index.js` | `app/store.js` | 1, 3 |
 | `store/API/slices/fakeStoreApi.js` | `lib/fakeStoreApi.js` and `features/catalog/api/catalogApi.js` | 2 |
 | `store/slices/cartCount.js` | `features/cart/stores/cartCount.js`, `stores/cartSelectors.js`, `stores/cartPersistence.js` within cart | 3 |
-| `store/slices/visibility.js` | Replace with local category-menu state in app layout during shell work, retire slice after callers move | 1, 2 |
+| `store/slices/visibility.js` | Replaced by local state in `app/layout/CategoryMenu.jsx` | 1 |
 | `utils/API_CONFIG_BASE.js` | `config/api.js` | 2 |
 | `utils/routes.js` | `config/routes.js` | 1 |
 | `styles/MUI/Search/index.js` | Colocate in `app/layout/Header.jsx` or a header style file | 1 |
