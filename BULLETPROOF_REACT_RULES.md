@@ -32,7 +32,7 @@ app ──────► features ──────► common root directories
 - Keep feature-to-feature imports and imports from features into `app/` out of the target architecture. Compose related actions and data in `app/`. Pass callbacks, data or React children to the relevant feature components.
 - Keep common code independent of feature-specific rules. Assemble feature reducers, middleware and providers in `app/` so features can use React Redux hooks without importing the assembled store.
 - Import the defining file directly across features' interfaces from `app/` and across common directories. Use relative imports inside a feature. Export the functions, hooks and components intended for callers from their own files. Avoid feature-wide `index.js` barrels and wildcard re-exports.
-- Standardize `@/` to resolve to `src/` in both Vite and `jsconfig.json` during the migration. The existing alias currently resolves to the repository root. Update affected import paths in the same milestone.
+- Use `@/` for imports rooted at `src/`. Vite and `jsconfig.json` share this alias, so `@/fb/config/routes.js` resolves to `src/fb/config/routes.js`.
 
 Paths such as `app/`, `features/` and `lib/` in these rules are relative to `src/fb/`. For example, the catalog route imports `ProductGrid` from `@/fb/features/catalog/components/ProductGrid.jsx` and the `addToCart` action from `@/fb/features/cart/stores/cartCount.js`. It passes an `onAddToCart` callback to the grid. Catalog components only need the callback. A checkout route can likewise supply cart lines, totals and an order confirmation callback to a checkout form.
 

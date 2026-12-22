@@ -1,36 +1,43 @@
-import { Box, Button } from '@mui/material';
-import { Link } from 'react-router-dom';
-import ShoppingCartCheckoutIcon from '@mui/icons-material/ShoppingCartCheckout';
 import { useDispatch } from 'react-redux';
+import { Link } from 'react-router-dom';
+
+import ShoppingCartCheckoutIcon from '@mui/icons-material/ShoppingCartCheckout';
+import { Button, Stack } from '@mui/material';
+
+import { ROUTES } from '@/fb/config/routes.js';
+import { cardHoverScale } from '@/fb/lib/cardStyles.js';
+
 import { clearCart } from '../../../store/slices/cartCount.js';
-import { ROUTES } from '../../../utils/routes.js';
-import { cardHoverScale } from '../../../styles/Other/CardHover/index.js';
 
 const ActionButtons = () => {
-    const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-    return (
-        <Box sx={{ marginTop: 2 }}>
-            <Button
-                sx={{ ...cardHoverScale, marginRight: 2 }}
-                variant="contained"
-                color="secondary"
-                onClick={() => dispatch(clearCart())}
-            >
-                Очистить корзину
-            </Button>
-            <Link to={ROUTES.CHECKOUT}>
-                <Button
-                    variant="contained"
-                    color="success"
-                    sx={cardHoverScale}
-                >
-                    Оформить заказ
-                    <ShoppingCartCheckoutIcon style={{ color: 'white', marginLeft: 10 }} />
-                </Button>
-            </Link>
-        </Box>
-    );
+  return (
+    <Stack
+      direction={{ xs: 'column', sm: 'row' }}
+      spacing={2}
+      sx={{ mt: 2 }}
+    >
+      <Button
+        sx={cardHoverScale}
+        variant="contained"
+        color="secondary"
+        onClick={() => dispatch(clearCart())}
+      >
+        Очистить корзину
+      </Button>
+      <Button
+        component={Link}
+        to={ROUTES.CHECKOUT}
+        variant="contained"
+        color="success"
+        endIcon={<ShoppingCartCheckoutIcon />}
+        sx={cardHoverScale}
+      >
+        Оформить заказ
+      </Button>
+    </Stack>
+  );
 };
 
 export default ActionButtons;

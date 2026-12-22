@@ -9,4 +9,4 @@ Milestone 3 colocates the cart slice, selectors and persistence adapter in `src/
 
 Use the existing `cartCount` key and `{ id, quantity }` shape as compatibility constraints. Decide what happens when storage is unavailable, malformed, or contains a mix of valid and invalid entries. Agree on what the shopper sees if a quantity changes in memory but saving fails, and define observable checks for reload, decrementing the last unit, and clearing the cart.
 
-Evidence: [cart state and storage](../../../src/store/slices/cartCount.js), [store setup](../../../src/store/index.js), and [storefront roadmap](../../../ROADMAP.md).
+Evidence: [cart state and storage](../../../src/store/slices/cartCount.js), [store setup](../../../src/fb/app/store.js), and [storefront roadmap](../../../ROADMAP.md).
