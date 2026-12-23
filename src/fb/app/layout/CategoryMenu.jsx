@@ -12,6 +12,7 @@ const CategoryMenu = () => {
   const desktop = useMediaQuery(theme => theme.breakpoints.up('md'));
   const [open, setOpen] = useState(false);
   const { data, isError, isFetching, refetch } = useGetCategoriesQuery(undefined, { skip: !open });
+  const styles = categoryMenuStyles(open);
   const close = () => setOpen(false);
   const links = (
     <Sidebar
@@ -27,7 +28,7 @@ const CategoryMenu = () => {
     <Box
       component="nav"
       aria-label="Product categories"
-      sx={{ width: { md: 216 }, flexShrink: 0 }}
+      sx={styles.navigation}
     >
       <Button
         color="inherit"
@@ -35,8 +36,8 @@ const CategoryMenu = () => {
         aria-controls={open ? 'category-panel' : undefined}
         onClick={() => setOpen(!open)}
         startIcon={!desktop && <MenuIcon />}
-        endIcon={desktop && <ExpandMoreIcon sx={{ transform: open ? 'rotate(180deg)' : undefined }} />}
-        sx={{ px: 2 }}
+        endIcon={desktop && <ExpandMoreIcon sx={styles.expandIcon} />}
+        sx={styles.button}
       >
         Categories
       </Button>
@@ -57,7 +58,7 @@ const CategoryMenu = () => {
             role: 'dialog',
             'aria-label': 'Categories',
             'aria-modal': true,
-            sx: { width: 300, maxWidth: '90vw', p: 2 },
+            sx: styles.drawerPaper,
           }}
         >
           <Stack
@@ -79,5 +80,12 @@ const CategoryMenu = () => {
     </Box>
   );
 };
+
+const categoryMenuStyles = open => ({
+  navigation: { width: { md: 216 }, flexShrink: 0 },
+  expandIcon: { transform: open ? 'rotate(180deg)' : undefined },
+  button: { px: 2 },
+  drawerPaper: { width: 300, maxWidth: '90vw', p: 2 },
+});
 
 export default CategoryMenu;

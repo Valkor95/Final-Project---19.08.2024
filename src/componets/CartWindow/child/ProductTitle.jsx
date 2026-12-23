@@ -2,7 +2,9 @@ import PropTypes from 'prop-types';
 
 import { Grid, Typography } from '@mui/material';
 
-const ProductTitle = ({ title }) => {
+const ProductTitle = props => {
+  const { title } = props;
+
   return (
     <Grid
       item

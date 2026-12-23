@@ -21,16 +21,19 @@ const Item = styled(Paper)(({ theme }) => ({
   color: theme.palette.text.secondary,
 }));
 
-const ProductItem = ({ product, cartItem }) => {
+const ProductItem = props => {
+  const { product, cartItem } = props;
+  const styles = productItemStyles();
+
   const dispatch = useDispatch();
 
   return (
-    <Item sx={{ marginBottom: 2 }}>
+    <Item sx={styles.item}>
       <Grid
         container
         spacing={1}
         alignItems="center"
-        sx={{ marginBottom: '10px' }}
+        sx={styles.grid}
       >
         <ProductImage
           image={product.image}
@@ -56,7 +59,7 @@ const ProductItem = ({ product, cartItem }) => {
           >
             <DeleteIcon
               color="error"
-              sx={cardHoverScale}
+              sx={styles.deleteIcon}
             />
           </IconButton>
         </Grid>
@@ -64,6 +67,12 @@ const ProductItem = ({ product, cartItem }) => {
     </Item>
   );
 };
+
+const productItemStyles = () => ({
+  item: { marginBottom: 2 },
+  grid: { marginBottom: '10px' },
+  deleteIcon: cardHoverScale,
+});
 
 ProductItem.propTypes = {
   product: PropTypes.shape({

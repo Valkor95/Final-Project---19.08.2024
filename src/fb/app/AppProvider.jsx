@@ -8,13 +8,17 @@ import { theme } from '@/fb/lib/theme.js';
 
 import { store } from './store.js';
 
-const AppProvider = ({ children }) => (
-  <Provider store={store}>
-    <BrowserRouter>
-      <ThemeProvider theme={theme}>{children}</ThemeProvider>
-    </BrowserRouter>
-  </Provider>
-);
+const AppProvider = props => {
+  const { children } = props;
+
+  return (
+    <Provider store={store}>
+      <BrowserRouter>
+        <ThemeProvider theme={theme}>{children}</ThemeProvider>
+      </BrowserRouter>
+    </Provider>
+  );
+};
 
 AppProvider.propTypes = { children: PropTypes.node.isRequired };
 

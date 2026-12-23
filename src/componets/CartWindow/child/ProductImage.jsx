@@ -2,7 +2,10 @@ import PropTypes from 'prop-types';
 
 import { Box, Grid } from '@mui/material';
 
-const ProductImage = ({ image, title }) => {
+const ProductImage = props => {
+  const { image, title } = props;
+  const styles = productImageStyles();
+
   return (
     <Grid
       item
@@ -14,11 +17,15 @@ const ProductImage = ({ image, title }) => {
         component="img"
         src={image}
         alt={title}
-        sx={{ maxWidth: '100%', height: 'auto' }}
+        sx={styles.image}
       />
     </Grid>
   );
 };
+
+const productImageStyles = () => ({
+  image: { maxWidth: '100%', height: 'auto' },
+});
 
 ProductImage.propTypes = {
   image: PropTypes.string.isRequired,
