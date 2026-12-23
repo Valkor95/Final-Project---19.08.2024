@@ -14,7 +14,10 @@ const Item = styled(Paper)(({ theme }) => ({
   color: theme.palette.text.secondary,
 }));
 
-const ProductList = ({ cartProducts, isLoading }) => {
+const ProductList = props => {
+  const { cartProducts, isLoading } = props;
+  const styles = productListStyles();
+
   return (
     <>
       {cartProducts.map(({ id, quantity, product }) => {
@@ -36,14 +39,14 @@ const ProductList = ({ cartProducts, isLoading }) => {
         return (
           <Item
             key={id}
-            sx={{ marginBottom: 1 }}
+            sx={styles.item}
           >
             <Grid
               container
               spacing={1}
               alignItems="center"
               justifyContent="space-evenly"
-              sx={{ marginBottom: '10px' }}
+              sx={styles.grid}
             >
               <ProductImage
                 image={product.image}
@@ -62,6 +65,11 @@ const ProductList = ({ cartProducts, isLoading }) => {
     </>
   );
 };
+
+const productListStyles = () => ({
+  item: { marginBottom: 1 },
+  grid: { marginBottom: '10px' },
+});
 
 ProductList.propTypes = {
   cartProducts: PropTypes.arrayOf(

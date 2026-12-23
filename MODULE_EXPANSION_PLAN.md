@@ -11,6 +11,7 @@ Paths such as `features/`, `app/` and `config/` below are relative to `src/fb/`.
 3. Export the necessary operations and components from their defining files. Use them directly from an app route or provider.
 4. Register any reducers, query endpoints and routes through app composition. Reuse common UI, configuration and configured infrastructure through root directories.
 5. Compose integrations with other capabilities in `app/` using explicit callbacks, values or children. Verify the new flow and audit its imports.
+6. Follow the [component conventions](BULLETPROOF_REACT_RULES.md#5-react-mui-and-naming-conventions): destructure props inside the component and use named style functions below the component for its MUI `sx` definitions.
 
 ## Example of future expansion
 

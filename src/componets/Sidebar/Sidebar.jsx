@@ -5,14 +5,17 @@ import { Button, List, ListItemButton, Typography } from '@mui/material';
 
 import { ROUTES } from '@/fb/config/routes.js';
 
-const Sidebar = ({ categories = [], loading, error, onRetry, onSelect }) => {
+const Sidebar = props => {
+  const { categories = [], loading, error, onRetry, onSelect } = props;
+  const styles = sidebarStyles();
+
   if (loading) return <Typography role="status">Loading categories…</Typography>;
   if (error) return <Button onClick={onRetry}>Retry loading categories</Button>;
 
   return (
     <List
       component="div"
-      sx={{ '& .active': { bgcolor: 'action.selected' }, overflowWrap: 'anywhere' }}
+      sx={styles.list}
     >
       {categories.map(category => (
         <ListItemButton
@@ -35,6 +38,10 @@ const Sidebar = ({ categories = [], loading, error, onRetry, onSelect }) => {
     </List>
   );
 };
+
+const sidebarStyles = () => ({
+  list: { '& .active': { bgcolor: 'action.selected' }, overflowWrap: 'anywhere' },
+});
 
 Sidebar.propTypes = {
   categories: PropTypes.arrayOf(PropTypes.string),

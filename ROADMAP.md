@@ -48,6 +48,8 @@ Paths such as `app/`, `features/`, `config/` and `lib/` in the milestones are re
 
 ## Migration milestones
 
+Apply the [component conventions](BULLETPROOF_REACT_RULES.md#5-react-mui-and-naming-conventions) throughout the remaining migration. Destructure component props at the beginning of the function body and move MUI `sx` definitions into named style functions below their components.
+
 ### 1. Baseline and app shell
 
 Storefront baseline (2026-12-22, `41f8963`)
@@ -88,6 +90,7 @@ MUI shell verification (2026-12-22)
 
 ### 5. Cleanup and verification
 
+- [x] Refactor `app/layout/Footer.jsx` using a colocated `footerStyles()` function. Apply the props destructuring and style conventions from `app/layout/Header.jsx` across the app shell and legacy components.
 - [ ] Remove Bootstrap CDN and entry-point styles, `bootstrap` and `react-bootstrap` packages, and update the lockfile after a visual and source audit. See [Bootstrap removal](.scratch/mui-migration/issues/04-bootstrap-removal.md).
 - [ ] Remove superseded legacy imports, adapters and directories. Audit import boundaries and cycles. Configure ESLint import zones (with resolver support for `@/`) to enforce the target dependency direction, then align contributor guidance with the implemented directories.
 - [ ] Complete the acceptance checks below. Record results and resolve remaining scratch decisions.

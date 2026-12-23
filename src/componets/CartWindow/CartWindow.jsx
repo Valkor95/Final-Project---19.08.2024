@@ -6,6 +6,8 @@ import { useGetProductsQuery } from '../../store/API/slices/fakeStoreApi.js';
 import ProductItem from '../CartWindow/child/ProductItem.jsx';
 
 const CartWindow = () => {
+  const styles = cartWindowStyles();
+
   const cartItems = useSelector(state => state.cartCount.items);
   const { data: products = [], isLoading } = useGetProductsQuery(undefined, {
     skip: cartItems.length === 0,
@@ -13,7 +15,7 @@ const CartWindow = () => {
 
   if (cartItems.length === 0) {
     return (
-      <Box sx={{ textAlign: 'center', marginTop: 2 }}>
+      <Box sx={styles.empty}>
         <Typography variant="h6">Корзина пуста!</Typography>
       </Box>
     );
@@ -24,7 +26,7 @@ const CartWindow = () => {
   }
 
   return (
-    <Box sx={{ flexGrow: 1 }}>
+    <Box sx={styles.container}>
       <Stack>
         {cartItems.map(cartItem => {
           const product = products.find(item => item.id === cartItem.id);
@@ -45,5 +47,10 @@ const CartWindow = () => {
     </Box>
   );
 };
+
+const cartWindowStyles = () => ({
+  empty: { textAlign: 'center', marginTop: 2 },
+  container: { flexGrow: 1 },
+});
 
 export default CartWindow;

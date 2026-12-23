@@ -65,7 +65,8 @@ The [Bulletproof React API guidance](https://github.com/alan2207/bulletproof-rea
 ## 5. React, MUI and naming conventions
 
 - Use PascalCase component names and files, camelCase hooks and functions, and kebab-case names for multiword feature directories. Keep the current JavaScript/JSX format and PropTypes conventions. Follow the repository's ESLint and Prettier configuration.
-- Use MUI primitives and the theme for colors, spacing, breakpoints and controls. Keep `sx` next to its component when practical. Put commonly reused style helpers in `lib/` and product-specific styles within the owning feature. Extract only when reuse or complexity justifies it.
+- Components that receive props should accept a `props` parameter and destructure the required values at the beginning of the function body, preserving defaults and PropTypes.
+- Use MUI primitives and the theme for colors, spacing, breakpoints and controls. Move component-specific `sx` definitions into a named `<componentName>Styles()` function below the component in the same file, initialize `const styles = <componentName>Styles()` before rendering, and reference named entries through `sx={styles.elementName}`. Follow `app/layout/Header.jsx` as the example. Put commonly reused style helpers in `lib/` and product-specific styles within the owning feature.
 - Preserve semantic landmarks, headings, accessible names, focus behavior and keyboard navigation. Use `memo` and `useCallback` where stable identity has a concrete benefit. See [components and styling](https://github.com/alan2207/bulletproof-react/blob/master/docs/components-and-styling.md).
 - Extract components with a clear responsibility and small interface. A component with only a single feature consumer can remain in that feature. App-specific shell components live under `app/layout/`.
 

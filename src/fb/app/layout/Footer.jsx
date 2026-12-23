@@ -8,35 +8,44 @@ import { Box, Stack, Typography } from '@mui/material';
 import logo from '@/fb/assets/logo.png';
 import { ROUTES } from '@/fb/config/routes.js';
 
-const Footer = () => (
-  <Stack
-    component="footer"
-    direction={{ xs: 'column', sm: 'row' }}
-    alignItems="center"
-    justifyContent="space-between"
-    sx={{ bgcolor: 'background.footer', px: 3, py: 1, gap: 1 }}
-  >
-    <Box
-      component={Link}
-      to={ROUTES.HOME}
+const Footer = () => {
+  const styles = footerStyles();
+
+  return (
+    <Stack
+      component="footer"
+      direction={{ xs: 'column', sm: 'row' }}
+      alignItems="center"
+      justifyContent="space-between"
+      sx={styles.footer}
     >
       <Box
-        component="img"
-        src={logo}
-        alt="Eshop home"
-        sx={{ display: 'block', width: 50 }}
-      />
-    </Box>
-    <Typography align="center">Developed by Hillel&apos;s Student Valeriy Korovin</Typography>
-    <Stack
-      direction="row"
-      spacing={1}
-    >
-      <FacebookIcon />
-      <LinkedInIcon />
-      <YouTubeIcon />
+        component={Link}
+        to={ROUTES.HOME}
+      >
+        <Box
+          component="img"
+          src={logo}
+          alt="Eshop home"
+          sx={styles.logo}
+        />
+      </Box>
+      <Typography align="center">Developed by Hillel&apos;s Student Valeriy Korovin</Typography>
+      <Stack
+        direction="row"
+        spacing={1}
+      >
+        <FacebookIcon />
+        <LinkedInIcon />
+        <YouTubeIcon />
+      </Stack>
     </Stack>
-  </Stack>
-);
+  );
+};
+
+const footerStyles = () => ({
+  footer: { bgcolor: 'background.footer', px: 3, py: 1, gap: 1 },
+  logo: { display: 'block', width: 50 },
+});
 
 export default Footer;

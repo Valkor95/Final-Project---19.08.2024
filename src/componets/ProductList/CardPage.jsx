@@ -11,6 +11,8 @@ import LoadingIndicator from './LoadingIndicator.jsx';
 import NoProductsMessage from './NoProductsMesssage.jsx';
 
 const CardPage = () => {
+  const styles = cardPageStyles();
+
   const { id } = useParams();
   const dispatch = useDispatch();
   const { data: product, isLoading, isError } = useGetProductByIdQuery(id);
@@ -23,7 +25,7 @@ const CardPage = () => {
   if (isError) return <NoProductsMessage />;
 
   return (
-    <Box sx={{ padding: 1 }}>
+    <Box sx={styles.container}>
       <Grid
         container
         spacing={2}
@@ -37,13 +39,7 @@ const CardPage = () => {
             component="img"
             image={product.image}
             alt={product.title}
-            sx={{
-              width: '80%',
-              height: 'auto',
-              maxHeight: { xs: 260, sm: 'none' },
-              objectFit: 'contain',
-              mx: 'auto',
-            }}
+            sx={styles.image}
           />
         </Grid>
         <Grid
@@ -76,7 +72,7 @@ const CardPage = () => {
           >
             {product.description}
           </Typography>
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
+          <Box sx={styles.actions}>
             <Button
               variant="contained"
               color="primary"
@@ -99,5 +95,17 @@ const CardPage = () => {
     </Box>
   );
 };
+
+const cardPageStyles = () => ({
+  container: { padding: 1 },
+  image: {
+    width: '80%',
+    height: 'auto',
+    maxHeight: { xs: 260, sm: 'none' },
+    objectFit: 'contain',
+    mx: 'auto',
+  },
+  actions: { display: 'flex', flexWrap: 'wrap', gap: 2 },
+});
 
 export default CardPage;

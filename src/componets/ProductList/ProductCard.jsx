@@ -10,7 +10,10 @@ import { cardHover } from '@/fb/lib/cardStyles.js';
 
 import { addToCart } from '../../store/slices/cartCount.js';
 
-const ProductCard = ({ product }) => {
+const ProductCard = props => {
+  const { product } = props;
+  const styles = productCardStyles();
+
   const isSmallScreen = useMediaQuery('(max-width:1400px)');
   const dispatch = useDispatch();
 
@@ -27,13 +30,13 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <Card sx={{ maxWidth: 345, ...cardHover, padding: '15px' }}>
+    <Card sx={styles.card}>
       <CardMedia
         component="img"
         alt={product.title}
         image={product.image}
         title={product.title}
-        sx={{ objectFit: 'contain', height: 'auto', maxHeight: 500 }}
+        sx={styles.image}
       />
       <CardContent>
         <Typography
@@ -45,7 +48,7 @@ const ProductCard = ({ product }) => {
         </Typography>
 
         {isSmallScreen ? (
-          <Box sx={{ display: 'flex', justifyContent: 'center', marginBottom: 2 }}>
+          <Box sx={styles.compactPrice}>
             <Typography
               gutterBottom
               variant="h5"
@@ -66,7 +69,7 @@ const ProductCard = ({ product }) => {
 
         <Typography
           variant="body2"
-          sx={{ color: 'text.secondary' }}
+          sx={styles.description}
         >
           {truncateText(product.description, 10)}
         </Typography>
@@ -91,6 +94,13 @@ const ProductCard = ({ product }) => {
     </Card>
   );
 };
+
+const productCardStyles = () => ({
+  card: { maxWidth: 345, ...cardHover, padding: '15px' },
+  image: { objectFit: 'contain', height: 'auto', maxHeight: 500 },
+  compactPrice: { display: 'flex', justifyContent: 'center', marginBottom: 2 },
+  description: { color: 'text.secondary' },
+});
 
 ProductCard.propTypes = {
   product: PropTypes.shape({
