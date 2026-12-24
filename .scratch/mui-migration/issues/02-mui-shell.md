@@ -4,24 +4,47 @@ Status: complete (2026-12-22)
 
 ## Layout decision
 
-The [layout](../../../src/fb/app/layout/StorefrontLayout.jsx) uses one MUI Container and a responsive
-Stack. Header, category navigation, main and footer keep the same reading order on every route.
-The [theme](../../../src/fb/lib/theme.js) defines the gray surfaces, primary badge color, typography
-and focus styling. The header keeps the search field read-only until search is implemented.
+The [layout](../../../src/fb/app/layout/StorefrontLayout.jsx) uses one MUI Container and a responsive Stack.
+All routes have the same reading order.
 
-The [category menu](../../../src/fb/app/layout/CategoryMenu.jsx) owns its open state and requests
-categories on demand. Both variants use the same [category links](../../../src/componets/Sidebar/Sidebar.jsx).
+1. Header
+2. Category navigation
+3. Main content
+4. Footer
 
-- At 900 px and above, Categories toggles a list in the left column. It stays open when a category
-  is selected so the shopper can switch categories without reopening it.
-- Below 900 px, an inline list would push products down when expanded. A temporary drawer keeps
-  the page position and uses the full content width when closed. Enter or Space opens it. Escape,
-  the close button, the backdrop or a selection closes it and restores focus to the trigger.
+The [theme](../../../src/fb/lib/theme.js) specifies gray surfaces, the primary badge color, typography, and focus styles.
+The search field in the header stays read-only until the search function is available.
+
+The [category menu](../../../src/fb/app/layout/CategoryMenu.jsx) controls its open state and requests categories when necessary.
+The two layouts use the same [category links](../../../src/componets/Sidebar/Sidebar.jsx).
+
+### Width of 900 px or more
+
+Categories opens or closes a list in the left column.
+After a selection, the list stays open so the customer can select a different category.
+
+### Width below 900 px
+
+An open inline list can move the products down.
+A temporary drawer keeps the page position.
+When the drawer is closed, the content has the full page width.
+
+Enter or Space opens the drawer.
+Escape, the close button, a click on the backdrop, or a category selection closes it.
+When the drawer closes, focus returns to the control that opened it.
 
 ## Verification
 
-Compare with the [original screenshots and keyboard paths](01-visual-baseline.md) using the same
-cart and catalog. Chromium checks covered both baseline widths, direct product links, the category
-trigger, Electronics selection, mobile Escape and focus restoration, adding a product, changing
-quantity, entering checkout and tabbing through the initial form. Delivery and order submission
-were excluded. Bootstrap stylesheets and packages remain for the [final cleanup](04-bootstrap-removal.md).
+Use the same cart and catalog to compare the layout with the [original screenshots and keyboard sequences](01-visual-baseline.md).
+
+The Chromium checks at the two baseline widths included these items.
+
+- Direct product links
+- Categories control and Electronics selection
+- Escape and focus restoration on mobile screens
+- Product addition and quantity changes
+- Navigation to checkout
+- Tab sequence through the initial form
+
+The checks excluded delivery and order submission.
+Bootstrap stylesheets and packages stay until the [final cleanup](04-bootstrap-removal.md).

@@ -2,34 +2,62 @@
 
 Label: wayfinder:map
 
-## Destination
+## Target layout
 
-Replace remaining Bootstrap markup and styles with the MUI components already used in the storefront. Place the app shell in `src/fb/app/layout/`, shared MUI configuration in `src/fb/lib/theme.js`, common reusable UI in `src/fb/components/`, and capability-specific views in `src/fb/features/`. Follow the [architecture rules](../../BULLETPROOF_REACT_RULES.md) and [roadmap](../../ROADMAP.md).
+Replace the remaining Bootstrap markup and styles with the MUI components that the storefront uses.
+Follow the [architecture rules](../../BULLETPROOF_REACT_RULES.md) and the [roadmap](../../ROADMAP.md).
 
-## Notes
+| Item | Location |
+| --- | --- |
+| App shell | `src/fb/app/layout/` |
+| Common MUI configuration | `src/fb/lib/theme.js` |
+| Common user interface components | `src/fb/components/` |
+| Views for each feature | `src/fb/features/` |
 
-- Compare the shell with the [captured baseline](issues/01-visual-baseline.md) during migration in milestone 1. The existing source includes the [app layout](../../src/fb/app/layout/StorefrontLayout.jsx), [category menu](../../src/fb/app/layout/CategoryMenu.jsx), [header](../../src/fb/app/layout/Header.jsx) and [footer](../../src/fb/app/layout/Footer.jsx). The [category sidebar](../../src/componets/Sidebar/Sidebar.jsx) already uses MUI and will move into the catalog feature in milestone 2. Compose it in the app layout with explicit inputs and callbacks.
-- Move feature-specific catalog, cart and checkout components during their corresponding milestones. The app layout supplies shell-level data such as the cart badge count. The app provider applies the theme, and checkout reports successful submission through app-level feedback that survives navigation.
-- Check the existing home, category, product, cart and checkout routes. Cover direct product links, cart badge and quantity changes, narrow screens and keyboard navigation. Record baseline lint and build results and run both commands at each implementation milestone.
-- Use the [cart and checkout architecture map](../storefront-architecture/map.md) for availability and order rules before finalizing checkout feedback. Shell work can proceed while those questions are open.
-- Use `grilling` and `domain-modeling` for behavior decisions. Use `prototype` when comparing responsive navigation options.
+## Migration
 
-## Decisions so far
+1. Record the baseline lint and build results.
+2. In milestone 1, compare the shell with the [baseline](issues/01-visual-baseline.md).
+3. Examine the [app layout](../../src/fb/app/layout/StorefrontLayout.jsx), [category menu](../../src/fb/app/layout/CategoryMenu.jsx), [header](../../src/fb/app/layout/Header.jsx), and [footer](../../src/fb/app/layout/Footer.jsx).
+4. In milestone 2, move the [category sidebar](../../src/componets/Sidebar/Sidebar.jsx) to the catalog feature. It uses MUI.
+5. Use explicit inputs and callbacks to connect the sidebar to the app layout.
+6. Move catalog, cart, and checkout components during their applicable milestones.
+7. At each implementation milestone, run lint and the build.
 
-- The [MUI layout](issues/02-mui-shell.md) uses a desktop category disclosure and a temporary drawer below 900 px.
+The app layout supplies shell data such as the cart badge count.
+The app provider applies the theme.
+If submission succeeds, checkout uses an app notification that stays on the screen when the route changes.
 
-- Place app-specific layout in `src/fb/app/layout/` and feature-owned views in their respective features. Theme and generally reusable controls live in common root directories. Retire Bootstrap in milestone 5.
+## Checks and decisions
+
+- Examine the home, category, product, cart, and checkout routes.
+- Include direct product links, cart badge changes, quantity changes, narrow screens, and keyboard navigation.
+- Before the final checkout message decision, refer to the [availability and order rules](../storefront-architecture/map.md).
+- Work on the shell can continue while these questions are open.
+- Use `grilling` and `domain-modeling` for decisions about behavior.
+- To compare navigation options for different screen widths, use `prototype`.
+
+## Decisions
+
+The [MUI layout](issues/02-mui-shell.md) uses a category disclosure control on desktop screens.
+Below 900 px, it uses a temporary drawer.
+
+Keep the app layout in `src/fb/app/layout/`.
+Keep feature views in their applicable features.
+Put the theme and common controls in common root directories.
+Remove Bootstrap in milestone 5.
 
 ## Open issues
 
 - [03 Checkout feedback](issues/03-checkout-feedback.md) (milestone 4)
 - [04 Bootstrap removal](issues/04-bootstrap-removal.md) (milestone 5)
 
-## Not yet specified
+## Open question
 
-- Styling changes outside the shell that visual comparisons reveal after Bootstrap styles are absent.
+After removal of Bootstrap styles, which style changes outside the shell do the visual comparisons show?
 
-## Out of scope
+## Exclusions
 
-- A visual redesign or MUI major version upgrade.
-- Implementing search, accounts or new routes as part of replacing the header.
+- Visual redesign
+- Upgrade to a new major version of MUI
+- Search, accounts, or new routes as part of the header replacement

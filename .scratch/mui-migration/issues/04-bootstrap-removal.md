@@ -6,12 +6,34 @@ Blocked by: 03 and roadmap milestones 2–4
 
 ## Migration context
 
-Milestone 5 removes the old styles after the new app layout and all migrated feature views have been verified. Audit the final `src/fb/app/`, `src/fb/features/` and common root directories as well as any remaining legacy paths. See the [migration roadmap](../../../ROADMAP.md).
+Milestone 5 removes the old styles after verification of the new app layout and all migrated feature views.
+Include `src/fb/app/`, `src/fb/features/`, the common root directories, and remaining legacy paths in the audit.
+See the [migration roadmap](../../../ROADMAP.md).
 
-## Question
+The stylesheets have two entry points.
 
-What evidence is sufficient to remove Bootstrap and handle any changes from its global styles? There are two stylesheet entry points: the CDN link in `index.html` and the import in `src/main.jsx`. The package manifest also declares `bootstrap` and `react-bootstrap`.
+- The content delivery network (CDN) link in `index.html`
+- The import in `src/main.jsx`
 
-Use [MUI storefront layout](02-mui-shell.md) to scope the checks. Define a source audit for Bootstrap imports and utility classes, a visual comparison with both stylesheets disabled, and a keyboard and route check through the production build. Decide whether MUI `CssBaseline` provides the needed defaults or the shell needs explicit styles for affected elements. Include updating the lockfile with both package removals and confirming the final lint and build pass.
+The package manifest lists `bootstrap` and `react-bootstrap`.
+
+## Open questions
+
+What evidence is sufficient for Bootstrap removal?
+How should the app correct changes that occur after removal of global styles?
+Does MUI `CssBaseline` supply the necessary defaults?
+Does the shell need explicit styles for the affected elements?
+
+## Scope of the checks
+
+Use the [MUI storefront layout](02-mui-shell.md) to specify the checks.
+Include these steps in the procedure.
+
+1. Examine the source files for Bootstrap imports and utility classes.
+2. Disable the two stylesheets for the visual comparison.
+3. Compare the views.
+4. Examine keyboard navigation and routes in the production build.
+5. Update the lockfile to include the removal of the two packages.
+6. Make sure that the final lint and build commands pass.
 
 Evidence: [HTML stylesheet](../../../index.html#L6), [entry point import](../../../src/main.jsx#L1), and [dependencies](../../../package.json#L12).

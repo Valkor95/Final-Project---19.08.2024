@@ -3,10 +3,30 @@
 Type: grilling
 Status: open
 
-## Question
+## Migration context
 
-Milestone 3 places the pure pricing calculation in `src/fb/features/cart/utils/` and cart selectors in `src/fb/features/cart/stores/`. `src/fb/app/hooks/useCartDetails.js` composes those with the full-catalog RTK Query request from `src/fb/features/catalog/api/`. Both app routes receive the same result and pass data to their respective feature interfaces. Define the pricing result and checkout eligibility contract for this composition. The cart currently makes sequential product requests and uses `cartItems.id` as an effect dependency even though `cartItems` is an array. Checkout calls product query hooks inside loops in both its list and total calculation.
+In milestone 3, put the pure price calculation in `src/fb/features/cart/utils/`.
+Put cart selectors in `src/fb/features/cart/stores/`.
+The `src/fb/app/hooks/useCartDetails.js` hook uses these with the RTK Query request for the complete catalog from `src/fb/features/catalog/api/`.
+The cart and checkout routes receive the same result.
+Each route passes the data to its feature interface.
 
-Agree on behavior when the catalog is loading, the request fails, or a product is absent. Use this example to pin down the terms: a cart has two units of a priced product and one unit of an unavailable product. Decide what quantity and subtotal each screen shows, whether the unpriced entry stays removable, and when checkout is blocked. The roadmap proposes keeping unavailable entries removable and blocking checkout while any entry cannot be priced.
+In the implementation that this issue describes, the cart requests products in sequence.
+It uses `cartItems.id` as an effect dependency, although `cartItems` is an array.
+In that implementation, checkout calls product query hooks inside loops for the product list and the total calculation.
+
+## Open questions
+
+Specify the pricing result and the conditions for checkout.
+Include catalog loading, request failure, and missing products.
+
+Use a cart with two units of a product with a known price and one unit of an unavailable product.
+
+- Which quantity and subtotal does each screen show?
+- Can the customer remove the entry without a price?
+- When must the app prevent checkout?
+
+The roadmap proposes that customers can remove unavailable entries.
+It also proposes that checkout stays blocked until all entries have prices.
 
 Evidence: [cart display](../../../src/componets/CartWindow/CartWindow.jsx), [checkout totals](../../../src/componets/CheckoutList/CheckoutList.jsx#L23), [checkout product list](../../../src/componets/CheckoutList/child/ProductList.jsx#L18), and [catalog queries](../../../src/store/API/slices/fakeStoreApi.js).

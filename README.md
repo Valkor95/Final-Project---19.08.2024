@@ -1,49 +1,54 @@
 # HW 99. Final Project
 
-Розробити базову версію інтернет-магазину, що включає сторінку каталогу, сторінку товару, корзину та оформлення замовлення.
+Develop a basic online store with a catalog, a product page, a cart, and a checkout page.
 
-Функціональні вимоги:
+## Functional requirements
 
-1. Сторінка каталогу:
-- Відображення списку товарів.
-- Можливість фільтрації товарів за категоріями, ціною.
-- Пошук товарів за ключовими словами.
-- Пагінація для великої кількості товарів.
+### Catalog
 
-2. Сторінка товару:
-- Відображення детальної інформації про товар: назва, опис, ціна, зображення, наявність на складі.
-- Можливість додавання товару в корзину.
-- Можливість вибору кількості товару для додавання в корзину.
-- Можливість перегляду схожих товарів.
+- Show the list of products.
+- Let customers filter products by category and price.
+- Let customers find products with keywords.
+- Divide long product lists into pages.
 
-3. Корзина:
-- Відображення доданих товарів з можливістю редагування кількості або видалення товарів.
-- Відображення загальної вартості замовлення.
-- Можливість переходу до оформлення замовлення.
+### Product page
 
-4. Оформлення замовлення:
-- Форма для введення особистих даних (ім'я, прізвище, контактний телефон, email).
-- Форма для введення адреси доставки.
-- Вибір способу доставки.
-- Вибір способу оплати.
-- відправка повідомлення про успішне оформлення замовлення.
+- Show the product name, description, price, image, and stock availability.
+- Let customers select the quantity to add to the cart.
+- Let customers add the product to the cart.
+- Let customers see similar products.
 
-Нефункціональні вимоги:
-1. Інтерфейс користувача:
-- Інтуїтивно зрозумілий і зручний інтерфейс.
-- Адаптивний дизайн для коректного відображення на різних пристроях (мобільні телефони, планшети, десктопи).
+### Cart
 
-Обязательный Стек применения:
+- Show the products in the cart.
+- Let customers change quantities or remove products.
+- Show the total cost of the order.
+- Let customers go to checkout.
 
-HTML, CSS, SCSS, npm, JS
-React, Redux, RTKQuery, MUI, React Router, PropTypes, lodash, classnames
+### Checkout
 
-API:
+- Supply a form for the first name, last name, contact telephone number, and email address.
+- Supply a form for the delivery address.
+- Let customers select a delivery method.
+- Let customers select a payment method.
+- After the system accepts the order, send a confirmation message.
 
-https://fakestoreapi.com/docs
-https://novapost.com/en-ro/for-business/api/
-https://api.novapost.pl/developers/index.html#overview
-https://developers.novaposhta.ua/
+## Nonfunctional requirements
+
+The user interface (UI) must be easy to understand and operate.
+The layout must adapt to mobile phones, tablets, and desktop computers.
+
+## Required technologies
+
+- HTML, CSS, SCSS, npm, JavaScript (JS)
+- React, Redux, RTKQuery, Material UI (MUI), React Router, PropTypes, lodash, classnames
+
+## Application programming interface (API) references
+
+- <https://fakestoreapi.com/docs>
+- <https://novapost.com/en-ro/for-business/api/>
+- <https://api.novapost.pl/developers/index.html#overview>
+- <https://developers.novaposhta.ua/>
 
 ## Architecture migration
 
