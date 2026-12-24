@@ -1,26 +1,53 @@
 # Extending the Bulletproof React storefront
 
-Add product capabilities to `src/fb/features/` as their workflows become concrete. The first three features are `catalog`, `cart` and `checkout`. Follow the [architecture rules](BULLETPROOF_REACT_RULES.md) and the [roadmap](ROADMAP.md) when introducing more.
+When you know the workflow for a new feature, add the feature to `src/fb/features/`.
+The first three features are `catalog`, `cart`, and `checkout`.
+For subsequent features, follow the [architecture rules](BULLETPROOF_REACT_RULES.md) and the [roadmap](ROADMAP.md).
 
-Paths such as `features/`, `app/` and `config/` below are relative to `src/fb/`.
+Paths such as `features/`, `app/`, and `config/` are relative to `src/fb/`.
 
-## Adding a feature
+## How to add a feature
 
-1. Define the capability, the data it owns, and the operations callers need.
-2. Create the feature directory and add `components/`, `api/`, `hooks/`, `stores/` or `utils/` as the implementation requires. Keep feature-specific files together.
-3. Export the necessary operations and components from their defining files. Use them directly from an app route or provider.
-4. Register any reducers, query endpoints and routes through app composition. Reuse common UI, configuration and configured infrastructure through root directories.
-5. Compose integrations with other capabilities in `app/` using explicit callbacks, values or children. Verify the new flow and audit its imports.
-6. Follow the [component conventions](BULLETPROOF_REACT_RULES.md#5-react-mui-and-naming-conventions): destructure props inside the component and use named style functions below the component for its MUI `sx` definitions.
+1. Specify the function of the feature.
+2. Identify the data that the feature controls.
+3. Specify the operations that callers need.
+4. Make a directory for the feature.
+5. In that directory, add `components/`, `api/`, `hooks/`, `stores/`, or `utils/` as necessary.
+6. Keep all files for the feature together.
+7. Follow the [component conventions](BULLETPROOF_REACT_RULES.md#5-react-mui-and-naming-conventions).
+8. Destructure props inside the component.
+9. Put MUI `sx` definitions in named style functions below the component.
+10. Export the necessary operations and components from the files that define them.
+11. Use these exports directly in an app route or provider.
+12. Register the applicable reducers, query endpoints, and routes in the app.
+13. Use the common interface components, configuration, and configured infrastructure from the root directories.
+14. In `app/`, connect features with explicit callbacks, values, or React children.
+15. Make sure that the new workflow operates correctly.
+16. Examine the imports.
 
-## Example of future expansion
+## Example of an order history feature
 
-If order history becomes a real requirement, introduce `features/orders/` with order queries, a history component and the hooks that support it. Add a route under `app/routes/` that uses the orders feature. Add a route path in `config/routes.js`. If displaying product information requires catalog data, the app route can read the catalog feature and pass the needed values to the orders component. Order rules remain in `features/orders/`.
+If order history becomes a requirement, use this procedure.
 
-Accounts, wishlists and seller workflows can follow the same pattern. Staff or seller experiences can start as a distinct set of app routes. Reassess deployment boundaries if independent release cycles or deployment requirements arise.
+1. Make the `features/orders/` directory.
+2. Add the order queries, the history component, and its hooks to this directory.
+3. Keep the order rules in `features/orders/`.
+4. Add a route for the orders feature in `app/routes/`.
+5. Add the route path to `config/routes.js`.
+
+If the component needs catalog data for product information, the app route can get the data from the catalog feature.
+The route can then pass the necessary values to the orders component.
+
+You can use the same structure for accounts, wishlists, and seller workflows.
+Staff and seller interfaces can start with separate groups of app routes.
+If features need independent releases or deployments, examine the deployment boundaries again.
 
 ## Acceptance checks
 
-- A new feature can be added through its own directory and app composition, with no feature-to-feature imports or dependency cycles.
-- Common modules remain usable independently of business features.
-- Existing catalog navigation, cart persistence, totals and checkout flows continue to work. Run lint, build and the relevant desktop, mobile and keyboard checks.
+- Make sure that the feature needs only its own directory and app composition.
+- Make sure that no feature imports a different feature.
+- Make sure that there are no dependency cycles.
+- Make sure that common modules operate independently of business features.
+- Make sure that catalog navigation, cart storage, totals, and checkout continue to operate correctly.
+- Run lint and the build.
+- Do the applicable desktop, mobile, and keyboard checks.

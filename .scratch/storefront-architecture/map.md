@@ -2,21 +2,47 @@
 
 Label: wayfinder:map
 
-## Destination
+## Target architecture
 
-Implement independent catalog, cart and checkout features with app-level composition, shared configured infrastructure, one cart pricing calculation and reliable order submission. The [architecture rules](../../BULLETPROOF_REACT_RULES.md) define import direction and ownership. The [roadmap](../../ROADMAP.md) defines milestone order and maps every existing source file to its destination.
+Keep the catalog, cart, and checkout features independent.
+Connect them in the app.
+Use common infrastructure with a shared configuration.
+Use one cart price calculation.
+Make sure that order submission is reliable.
 
-## Notes
+The [architecture rules](../../BULLETPROOF_REACT_RULES.md) specify import direction and module responsibilities.
+The [roadmap](../../ROADMAP.md) specifies the milestone sequence and the destination of each existing source file.
 
-- Milestones 1 and 2 establish app composition and the catalog feature. Milestone 3 establishes cart state, persistence and a common pricing result based on catalog data supplied by the app. Milestone 4 uses that result in checkout and centralizes request orchestration. Milestone 5 removes temporary legacy paths and verifies imports.
-- Plan against the existing routes, integrations and `cartCount` storage key with `{ id, quantity }` items. Use the current Redux cart at order submission, with an app-owned callback for confirmation and navigation.
-- The feature interfaces should be small and usable by app routes and tests. Use `codebase-design` for module design and `grilling` and `domain-modeling` for unresolved behavior decisions.
-- The [MUI storefront migration map](../mui-migration/map.md) owns layout and presentation decisions. The tickets below establish the data and outcomes those screens display.
+## Milestones
 
-## Decisions so far
+1. Set up app composition.
+2. Set up the catalog feature.
+3. Implement cart state, persistence, and a common pricing result from catalog data that the app supplies.
+4. Use this result at checkout and control requests in one location.
+5. Remove temporary legacy paths and examine imports.
 
-- Adopt `src/fb/app/`, `src/fb/features/` and common root directories as specified in the architecture rules. Compose catalog, cart and checkout through app routes and hooks, with direct file imports and no feature-to-feature imports.
-- Keep React Router, Redux Toolkit, RTK Query and Formik/Yup for the migration. Configure the FakeStore RTK Query base once in `src/fb/lib/` and declare endpoints within their owning features.
+## Planning rules
+
+- Keep the existing routes and integrations.
+- Keep the `cartCount` storage key and the `{ id, quantity }` item format.
+- At order submission, use the current Redux cart.
+- Use an app callback for confirmation and navigation.
+- Use small feature interfaces that app routes and tests can use.
+- Use `codebase-design` for module design.
+- For open questions about behavior, use `grilling` and `domain-modeling`.
+
+The [MUI storefront migration map](../mui-migration/map.md) specifies layout and presentation.
+The issues below specify the data and results that the screens show.
+
+## Decisions
+
+- Use `src/fb/app/`, `src/fb/features/`, and the common root directories specified in the architecture rules.
+- Connect the catalog, cart, and checkout features through app routes and hooks.
+- Import definitions directly from their files.
+- Do not import one feature into a different feature.
+- Keep React Router, Redux Toolkit, RTK Query, Formik, and Yup during migration.
+- Configure the FakeStore RTK Query base once in `src/fb/lib/`.
+- Declare endpoints in the applicable features.
 
 ## Open issues
 
@@ -25,11 +51,15 @@ Implement independent catalog, cart and checkout features with app-level composi
 - [03 Warehouse selection](issues/03-delivery-selection.md) (milestone 4)
 - [04 Order submission and cart clearing](issues/04-order-submission.md) (milestone 4)
 
-## Not yet specified
+## Open questions
 
-- The exact availability and pricing result contract, persistence recovery rules, warehouse validity and cart clearing behavior covered in the issues above.
-- Whether repeated test setup warrants shared fixtures or a test harness once workflow scenarios are agreed.
+- What must the availability and pricing result contain?
+- How must the app recover saved cart data?
+- When is a warehouse selection valid?
+- When must the app clear cart entries?
+- After agreement on workflow scenarios, does repeated test setup justify common fixtures or a test harness?
 
-## Out of scope
+## Exclusions
 
-- Replacing current catalog, delivery or order integrations, and implementing new shopping features.
+Keep the existing catalog, delivery, and order integrations.
+It also excludes new shopping features.

@@ -3,10 +3,29 @@
 Type: grilling
 Status: open
 
-## Question
+## Migration context
 
-Milestone 3 colocates the cart slice, selectors and persistence adapter in `src/fb/features/cart/stores/`. `src/fb/app/store.js` restores the saved entries at initialization and registers the cart-owned listener for writes after relevant Redux changes. The current slice reads browser storage when it initializes and writes from each reducer. Define recovery and write timing for the new pure reducer and persistence adapter.
+In milestone 3, put the cart slice, selectors, and persistence adapter in `src/fb/features/cart/stores/`.
+At initialization, `src/fb/app/store.js` restores saved entries and registers the cart listener.
+The listener saves entries after applicable Redux changes.
 
-Use the existing `cartCount` key and `{ id, quantity }` shape as compatibility constraints. Decide what happens when storage is unavailable, malformed, or contains a mix of valid and invalid entries. Agree on what the shopper sees if a quantity changes in memory but saving fails, and define observable checks for reload, decrementing the last unit, and clearing the cart.
+The current slice reads browser storage at initialization.
+Each reducer writes to storage.
+
+## Open questions
+
+Specify the recovery rules and write timing for the new pure reducer and persistence adapter.
+Keep the `cartCount` key and the `{ id, quantity }` entry format.
+
+- What happens if storage is unavailable?
+- What happens if the data format is incorrect?
+- What happens if storage contains valid and invalid entries?
+- What does the customer see if a quantity changes in memory but the save operation fails?
+
+Specify observable results for each check.
+
+- Reload the page.
+- Decrease the quantity by one when only one unit remains.
+- Clear the cart.
 
 Evidence: [cart state and storage](../../../src/store/slices/cartCount.js), [store setup](../../../src/fb/app/store.js), and [storefront roadmap](../../../ROADMAP.md).

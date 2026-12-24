@@ -1,6 +1,9 @@
 # Bulletproof React architecture rules
 
-These rules define the target architecture for this Vite storefront under `src/fb/`. They apply the [Bulletproof React project structure](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md) to the existing JavaScript, React Router, Redux Toolkit, RTK Query, MUI, and Formik/Yup stack. Follow the [migration roadmap](ROADMAP.md) to introduce them incrementally.
+These rules specify the target structure of the Vite storefront in `src/fb/`.
+They apply the [Bulletproof React project structure](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md) to the existing technologies.
+The storefront uses JavaScript, React Router, Redux Toolkit, RTK Query, Material UI (MUI), Formik, and Yup.
+Apply the rules in stages as specified in the [migration roadmap](ROADMAP.md).
 
 ## 1. Organize by capability
 
@@ -17,7 +20,11 @@ These rules define the target architecture for this Vite storefront under `src/f
 | `src/fb/hooks/`, `src/fb/utils/` | Application-wide hooks and pure utilities, introduced when used |
 | `src/fb/stores/`, `src/fb/testing/` | Global state independent of features, shared test setup and mocks, introduced when needed |
 
-Create folders within a feature as code needs them. Typical folders are `api/`, `components/`, `hooks/`, `stores/`, `utils/` and `assets/`. Keep one-off helpers and styles beside their consumers. Use feature-owned files for business rules, even if multiple screens use them. Add future capabilities under `features/` using the same rules in [MODULE_EXPANSION_PLAN.md](MODULE_EXPANSION_PLAN.md).
+Make directories in a feature when the code needs them.
+Typical directories are `api/`, `components/`, `hooks/`, `stores/`, `utils/`, and `assets/`.
+If only one file uses a helper or style, keep them together.
+Keep business rules in the applicable feature, including rules for multiple screens.
+For new features in `features/`, follow the [feature expansion plan](MODULE_EXPANSION_PLAN.md).
 
 ## 2. Control imports and composition
 
@@ -28,13 +35,38 @@ app ──────► features ──────► common root directories
   └────────────────────────► common root directories
 ```
 
-- An app route, provider or layout may combine multiple features. A feature can use its own files and common root directories. Common modules can depend on other common modules without creating cycles.
-- Keep feature-to-feature imports and imports from features into `app/` out of the target architecture. Compose related actions and data in `app/`. Pass callbacks, data or React children to the relevant feature components.
-- Keep common code independent of feature-specific rules. Assemble feature reducers, middleware and providers in `app/` so features can use React Redux hooks without importing the assembled store.
-- Import the defining file directly across features' interfaces from `app/` and across common directories. Use relative imports inside a feature. Export the functions, hooks and components intended for callers from their own files. Avoid feature-wide `index.js` barrels and wildcard re-exports.
-- Use `@/` for imports rooted at `src/`. Vite and `jsconfig.json` share this alias, so `@/fb/config/routes.js` resolves to `src/fb/config/routes.js`.
+Paths such as `app/`, `features/`, and `lib/` are relative to `src/fb/`.
 
-Paths such as `app/`, `features/` and `lib/` in these rules are relative to `src/fb/`. For example, the catalog route imports `ProductGrid` from `@/fb/features/catalog/components/ProductGrid.jsx` and the `addToCart` action from `@/fb/features/cart/stores/cartCount.js`. It passes an `onAddToCart` callback to the grid. Catalog components only need the callback. A checkout route can likewise supply cart lines, totals and an order confirmation callback to a checkout form.
+- Use app routes, providers, or layouts to connect features.
+- In a feature, import only its own files and common root modules.
+- Do not import a different feature or code from `app/` into a feature.
+- Keep common code independent of feature rules.
+- Common modules can import other common modules if the imports do not cause cycles.
+- Connect related actions and data in `app/`.
+- Pass callbacks, data, or React children to the applicable feature components.
+- Assemble feature reducers, middleware, and providers in `app/`.
+- In features, use React Redux hooks without an import of the complete store.
+
+### Import paths
+
+- From `app/`, import feature definitions directly from the files that define them.
+- Use direct file imports between common directories.
+- Use relative imports inside a feature.
+- Export public functions, hooks, and components from the files that define them.
+- Try to prevent wildcard re-exports and `index.js` files that re-export a complete feature.
+- For imports from `src/`, use `@/` as the source alias.
+
+Vite and `jsconfig.json` use the same alias.
+For example, `@/fb/config/routes.js` refers to `src/fb/config/routes.js`.
+
+### Route examples
+
+The catalog route imports `ProductGrid` from `@/fb/features/catalog/components/ProductGrid.jsx`.
+It imports `addToCart` from `@/fb/features/cart/stores/cartCount.js`.
+The route passes an `onAddToCart` callback to the grid.
+The catalog components need only this callback.
+
+The checkout route can pass cart lines, totals, and an order confirmation callback to the checkout form.
 
 ## 3. Keep state with its owner
 
@@ -48,31 +80,128 @@ Apply the [Bulletproof React state management guidance](https://github.com/alan2
 | Persistent client data | Cart-owned Redux slice, selectors and persistence adapter |
 | Form | Formik values, Yup schema and checkout-owned delivery state |
 
-- Separate pure calculations and validation from rendering. Hooks may coordinate requests, Redux or form state. Views render values and statuses and expose callbacks for user actions. Hooks execute at the top level of React components or custom hooks.
-- Cart owns the calculation that joins cart entries with product data and derives quantities, priced lines, totals and checkout eligibility. An app-level hook obtains the catalog query result and cart items and passes them to that calculation. Both cart and checkout routes use the same result contract.
-- Restore the existing `cartCount` local storage key and `{ id, quantity }` entries through a cart persistence adapter at store initialization. Keep `state.cartCount.items` compatible during migration. Write after relevant state changes via a cart-owned listener registered by the app. Keep reducers pure.
-- Checkout owns form validation, warehouse lookup, request payload construction and submission status. The checkout route supplies a callback that reads the current Redux cart at submission and handles confirmed orders by coordinating cart clearing and navigation. See the [cart and checkout decisions](.scratch/storefront-architecture/map.md) for open behavior questions.
+### Components and hooks
+
+Keep pure calculations and validation separate from rendering.
+Hooks can control requests, Redux state, or form state.
+Views show values and status information.
+They supply callbacks for user actions.
+Call hooks only at the top level of React components or custom hooks.
+
+### Cart calculations
+
+The cart feature matches cart entries to product data.
+It calculates quantities, line prices, and totals.
+It also determines if checkout is possible.
+
+An app hook gets the catalog query result and the cart entries.
+It passes the two inputs to the cart calculation.
+The cart and checkout routes use the same result contract.
+
+### Cart storage
+
+1. At initialization, use the cart persistence adapter to restore `{ id, quantity }` entries from the `cartCount` local storage key.
+2. In the app, register the listener from the cart feature.
+3. After applicable state changes, use the listener to save the cart.
+
+Keep `state.cartCount.items` compatible during migration.
+Keep reducers pure.
+
+### Checkout
+
+The checkout feature controls form validation, warehouse lookup, request payload preparation, and submission status.
+The checkout route supplies a callback that reads the current Redux cart at submission.
+After order confirmation, the callback controls cart clearing and navigation.
+See the [open questions about cart and checkout behavior](.scratch/storefront-architecture/map.md).
 
 ## 4. Organize requests by integration and feature
 
-The [Bulletproof React API guidance](https://github.com/alan2207/bulletproof-react/blob/master/docs/api-layer.md) informs this project's request organization.
+Follow the [Bulletproof React API guidance](https://github.com/alan2207/bulletproof-react/blob/master/docs/api-layer.md) for the application programming interface (API).
 
-- Put the shared FakeStore RTK Query base instance in `lib/fakeStoreApi.js` and base URLs in `config/api.js`. Preserve the existing reducer path and register its middleware once in `app/store.js`.
-- Declare catalog endpoints under `features/catalog/api/` and the FakeStore order mutation under `features/checkout/api/` using endpoint injection into the common instance. Ensure app composition loads feature endpoint declarations before their hooks are used. Preserve existing endpoint names, URLs and payload contracts.
-- Place Nova Poshta warehouse requests under `features/checkout/api/` with their integration-specific configuration. Expose request status, error and cancellation or stale-response handling through checkout hooks. Keep request details out of rendering components.
-- Use the existing full-catalog query for cart and checkout pricing to avoid sequential per-item requests and dynamic numbers of hooks. Keep loading, request failure and unavailable-product states distinct. Keep credentials and personal form values out of logs and test fixtures. Use synthetic data and controlled responses for checkout verification.
+### FakeStore
+
+1. Put the base URLs in `config/api.js`.
+2. Put the common FakeStore RTK Query base instance in `lib/fakeStoreApi.js`.
+3. Keep the existing reducer path.
+4. Register the middleware once in `app/store.js`.
+5. Use endpoint injection to add catalog endpoints from `features/catalog/api/` to the common instance.
+6. Use endpoint injection to add the FakeStore order mutation from `features/checkout/api/` to the same instance.
+7. In the app, load the endpoint declarations before the first call to their hooks.
+
+Keep the existing endpoint names, URLs, and payload contracts.
+
+### Nova Poshta
+
+Put warehouse requests and their integration configuration in `features/checkout/api/`.
+Use checkout hooks to report request status and errors.
+Use these hooks to cancel requests or ignore obsolete responses.
+Keep request details out of view components.
+
+### Prices and data protection
+
+Use the existing query for the complete catalog to calculate cart and checkout prices.
+This prevents sequential requests for individual products and changes in the number of hook calls.
+Show separate states for data loading, request failure, and unavailable products.
+
+Do not put credentials or personal form data in logs or test fixtures.
+For checkout checks, use synthetic data and controlled responses.
 
 ## 5. React, MUI and naming conventions
 
-- Use PascalCase component names and files, camelCase hooks and functions, and kebab-case names for multiword feature directories. Keep the current JavaScript/JSX format and PropTypes conventions. Follow the repository's ESLint and Prettier configuration.
-- Components that receive props should accept a `props` parameter and destructure the required values at the beginning of the function body, preserving defaults and PropTypes.
-- Use MUI primitives and the theme for colors, spacing, breakpoints and controls. Move component-specific `sx` definitions into a named `<componentName>Styles()` function below the component in the same file, initialize `const styles = <componentName>Styles()` before rendering, and reference named entries through `sx={styles.elementName}`. Follow `app/layout/Header.jsx` as the example. Put commonly reused style helpers in `lib/` and product-specific styles within the owning feature.
-- Preserve semantic landmarks, headings, accessible names, focus behavior and keyboard navigation. Use `memo` and `useCallback` where stable identity has a concrete benefit. See [components and styling](https://github.com/alan2207/bulletproof-react/blob/master/docs/components-and-styling.md).
-- Extract components with a clear responsibility and small interface. A component with only a single feature consumer can remain in that feature. App-specific shell components live under `app/layout/`.
+| Item | Name format |
+| --- | --- |
+| Components and component files | PascalCase |
+| Hooks and functions | camelCase |
+| Feature directories with more than one word | kebab-case |
+
+Keep the existing JavaScript, JSX, and PropTypes conventions.
+Follow the ESLint and Prettier settings in the repository.
+
+Components that receive props should take a `props` parameter.
+They should destructure the necessary values at the start of the function body.
+Keep the default values and PropTypes.
+
+### Component styles
+
+Use MUI primitives and the theme for colors, spacing, breakpoints, and controls.
+Follow the example in `app/layout/Header.jsx`.
+
+1. In the same file, add a named `<componentName>Styles()` function below the component.
+2. Move the `sx` definitions for the component into this function.
+3. Before rendering, set `const styles = <componentName>Styles()`.
+4. Refer to each named style with `sx={styles.elementName}`.
+
+Put common style helpers in `lib/`.
+Keep product styles in the applicable feature.
+
+### Component design
+
+Give each component a clear function and a small interface.
+If only one feature uses a component, the component can stay in that feature.
+Put shell components for the app in `app/layout/`.
+
+Keep semantic landmarks, headings, accessible names, focus behavior, and keyboard navigation.
+Use `memo` and `useCallback` when stable identity has a specific benefit.
+See [components and styling](https://github.com/alan2207/bulletproof-react/blob/master/docs/components-and-styling.md).
 
 ## 6. Migration and verification
 
-- Follow the [roadmap and file inventory](ROADMAP.md). Move one working flow at a time into its final destination. When a migrated flow still needs legacy code, limit the temporary dependency to app-level composition or an adapter there, and record its removal milestone.
-- Review imports for feature-to-feature dependencies, imports into `app/` from lower-level code, and cycles. Include both relative and alias paths in the audit. Configure ESLint import restrictions and alias resolution in the cleanup milestone to enforce the new structure.
-- Run lint and build after each implementation milestone. Exercise relevant loading, empty, success, error and retry scenarios, including direct URLs and saved-cart reloads. When automated tests are introduced, colocate them with the feature files they exercise and keep shared mocks in `testing/`.
-- Finish migration when the legacy folders and temporary adapters are gone, all callers use the target paths, the route and integration contracts are preserved, and the [roadmap acceptance checks](ROADMAP.md#acceptance-checks) pass.
+1. Follow the [roadmap and file inventory](ROADMAP.md).
+2. Move one functional workflow at a time to its final location.
+3. If the workflow needs legacy code, limit that dependency to app composition or an adapter in the app.
+4. Record the milestone for removal of the temporary dependency.
+5. Examine relative imports and alias imports for cycles, imports between features, and imports from `app/` into lower levels.
+6. After each implementation milestone, run lint and the build.
+7. Do the applicable checks for loading, empty results, success, errors, and retries.
+8. Include direct URLs and page reloads with saved carts.
+9. At the cleanup milestone, configure ESLint import restrictions and alias resolution to enforce the structure.
+
+When you add automated tests, put them with the feature files that they test.
+Keep common mocks in `testing/`.
+
+The migration is complete when all these conditions are true.
+
+- No legacy directories or temporary adapters stay.
+- All callers use the target paths.
+- The route and integration contracts remain the same.
+- All [roadmap acceptance checks](ROADMAP.md#acceptance-checks) pass.
