@@ -2,7 +2,7 @@ import { useSelector } from 'react-redux';
 
 import { Box, Stack, Typography } from '@mui/material';
 
-import { useGetProductsQuery } from '../../store/API/slices/fakeStoreApi.js';
+import { useGetProductsQuery } from '@/fb/features/catalog/api/catalogApi.js';
 import ProductItem from '../CartWindow/child/ProductItem.jsx';
 
 const CartWindow = () => {

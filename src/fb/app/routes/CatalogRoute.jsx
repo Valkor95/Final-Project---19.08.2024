@@ -5,7 +5,7 @@ import { useParams } from 'react-router-dom';
 import LoadingIndicator from '@/componets/ProductList/LoadingIndicator.jsx';
 import NoProductsMessage from '@/componets/ProductList/NoProductsMesssage.jsx';
 import ProductGrid from '@/componets/ProductList/ProductGrid.jsx';
-import { useGetProductsQuery, useLazyGetProductsByCategoryQuery } from '@/store/API/slices/fakeStoreApi.js';
+import { useGetProductsQuery, useLazyGetProductsByCategoryQuery } from '@/fb/features/catalog/api/catalogApi.js';
 
 const CatalogRoute = () => {
   const { categoriesName } = useParams();

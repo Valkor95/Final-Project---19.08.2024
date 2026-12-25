@@ -9,7 +9,7 @@ import { Grid } from '@mui/material';
 
 import { ROUTES } from '@/fb/config/routes.js';
 
-import { useGetProductsQuery } from '../../store/API/slices/fakeStoreApi.js';
+import { useGetProductsQuery } from '@/fb/features/catalog/api/catalogApi.js';
 import { clearCart } from '../../store/slices/cartCount.js';
 import CartSummary from './child/CartSummary.jsx';
 import ContactInfoForm from './child/ContactInfoForm.jsx';

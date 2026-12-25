@@ -1,4 +1,4 @@
-import { fakeStoreApi } from '@/store/API/slices/fakeStoreApi.js';
+import { fakeStoreApi } from '@/fb/lib/fakeStoreApi.js';
 import cartCount from '@/store/slices/cartCount.js';
 import { configureStore } from '@reduxjs/toolkit';
 

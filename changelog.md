@@ -65,3 +65,10 @@
 - Divided contributor instructions, architecture rules, and feature expansion procedures into shorter steps.
 - Split roadmap tasks into individual checklist items and kept their completion status.
 - Separated decisions from open questions in the two migration maps and eight issue files in `.scratch/`.
+
+10. 25.12.2026 - refactor: [0009] migrate catalog endpoints to the shared FakeStore API (staged)
+
+- Moved the FakeStore base URL to `src/fb/config/api.js` and the shared RTK Query instance to `src/fb/lib/fakeStoreApi.js`.
+- Used `injectEndpoints()` in `src/fb/features/catalog/api/catalogApi.js` to add four product and category queries to the shared API.
+- Updated the catalog, cart, and checkout imports to use the existing query hooks from the catalog feature.
+- Kept the same request URLs, endpoint names, Redux reducer path, middleware registration, and cache settings.

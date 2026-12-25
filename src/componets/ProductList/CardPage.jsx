@@ -5,7 +5,7 @@ import { Box, Button, CardMedia, Grid, Typography } from '@mui/material';
 
 import { ROUTES } from '@/fb/config/routes.js';
 
-import { useGetProductByIdQuery } from '../../store/API/slices/fakeStoreApi.js';
+import { useGetProductByIdQuery } from '@/fb/features/catalog/api/catalogApi.js';
 import { addToCart } from '../../store/slices/cartCount.js';
 import LoadingIndicator from './LoadingIndicator.jsx';
 import NoProductsMessage from './NoProductsMesssage.jsx';
