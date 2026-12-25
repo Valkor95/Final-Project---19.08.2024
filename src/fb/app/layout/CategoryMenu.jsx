@@ -6,7 +6,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import { Box, Button, Collapse, Drawer, IconButton, Stack, Typography, useMediaQuery } from '@mui/material';
 
 import Sidebar from '@/componets/Sidebar/Sidebar.jsx';
-import { useGetCategoriesQuery } from '@/store/API/slices/fakeStoreApi.js';
+import { useGetCategoriesQuery } from '@/fb/features/catalog/api/catalogApi.js';
 
 const CategoryMenu = () => {
   const desktop = useMediaQuery(theme => theme.breakpoints.up('md'));
