@@ -1,12 +1,11 @@
 # Bulletproof React storefront migration roadmap
 
-**Status** — Milestone 1 is complete. The storefront uses the [MUI shell](src/fb/app/layout/StorefrontLayout.jsx).
-Milestone 2 implementation is complete. Catalog verification remains open.
+**Status** — Milestones 1 and 2 are complete. Milestone 3 implementation is complete. Manual verification remains open.
+The storefront uses the [MUI shell](src/fb/app/layout/StorefrontLayout.jsx).
 
-The [catalog feature](src/fb/features/catalog/) contains the product and category queries and components.
-The app routes supply callbacks that use the cart action from `src/store/`.
-The cart and checkout views still use `src/componets/`.
-Move these dependencies in milestones 3 and 4.
+The [catalog feature](src/fb/features/catalog/) and the [cart feature](src/fb/features/cart/) contain the product queries, components, cart state, persistence, and pricing.
+The app routes supply callbacks that use the cart actions from `src/fb/features/cart/stores/cartCount.js`.
+The checkout view still uses `src/componets/`. Move it in milestone 4.
 Keep Bootstrap stylesheets and packages until the milestone 5 audit.
 
 Migrate one feature at a time as specified in the [Bulletproof React architecture rules](BULLETPROOF_REACT_RULES.md).
@@ -121,20 +120,20 @@ The checks also confirmed product addition, checkout navigation, and focus movem
 
 ### 3. Cart and checkout data
 
-- [ ] Move cart state, selectors, pure price calculations, and persistence to `features/cart/`.
-- [ ] At app store initialization, restore saved carts. See [saved cart recovery](.scratch/storefront-architecture/issues/02-cart-persistence.md).
-- [ ] Register the persistence listener.
-- [ ] Use cart entries and one query for the complete catalog in `app/hooks/useCartDetails.js`.
-- [ ] Use the cart feature to calculate availability, quantity, and prices. See [cart pricing](.scratch/storefront-architecture/issues/01-cart-pricing.md).
-- [ ] Supply the same result to `CartRoute` and `CheckoutRoute` while they use the legacy views.
-- [ ] Keep the catalog query outside loops when you move it to `useCartDetails`.
-- [ ] Make sure that sequential product requests do not occur again.
-- [ ] Move the cart components.
-- [ ] Update the `addToCart` imports in `CatalogRoute` and `ProductRoute` to use `@/fb/features/cart/stores/cartCount.js`.
-- [ ] Connect the cart actions through the app.
-- [ ] Supply cart data to checkout through props or a cart preview that the app assembles.
-- [ ] Let customers remove unavailable entries.
-- [ ] If a necessary price is missing, prevent checkout.
+- [x] Move cart state, selectors, pure price calculations, and persistence to `features/cart/`.
+- [x] At app store initialization, restore saved carts. See [saved cart recovery](.scratch/storefront-architecture/issues/02-cart-persistence.md).
+- [x] Register the persistence listener.
+- [x] Use cart entries and one query for the complete catalog in `app/hooks/useCartDetails.js`.
+- [x] Use the cart feature to calculate availability, quantity, and prices. See [cart pricing](.scratch/storefront-architecture/issues/01-cart-pricing.md).
+- [x] Supply the same result to `CartRoute` and `CheckoutRoute` while they use the legacy views.
+- [x] Keep the catalog query outside loops when you move it to `useCartDetails`.
+- [x] Make sure that sequential product requests do not occur again.
+- [x] Move the cart components.
+- [x] Update the `addToCart` imports in `CatalogRoute` and `ProductRoute` to use `@/fb/features/cart/stores/cartCount.js`.
+- [x] Connect the cart actions through the app.
+- [x] Supply cart data to checkout through props or a cart preview that the app assembles.
+- [x] Let customers remove unavailable entries.
+- [x] If a necessary price is missing, prevent checkout.
 - [ ] Examine page reloads, quantity changes, removal of the last item, cart clearing, and agreement between totals.
 
 ### 4. Checkout
@@ -197,13 +196,13 @@ Add new helpers and components when the work needs them.
 | `componets/ProductList/CardPage.jsx` | `features/catalog/components/ProductDetails.jsx` | 2 |
 | `componets/ProductList/LoadingIndicator.jsx` | `features/catalog/components/LoadingIndicator.jsx` | 2 |
 | `componets/ProductList/NoProductsMesssage.jsx` | `features/catalog/components/NoProductsMessage.jsx` | 2 |
-| `componets/CartWindow/CartWindow.jsx` | `features/cart/components/CartList.jsx` | 3 |
-| `componets/CartWindow/child/ActionButtons.jsx` | `features/cart/components/CartActions.jsx` | 3 |
-| `componets/CartWindow/child/ProductItem.jsx` | `features/cart/components/CartItem.jsx` | 3 |
-| `componets/CartWindow/child/ProductImage.jsx` | `features/cart/components/ProductImage.jsx` | 3 |
-| `componets/CartWindow/child/ProductTitle.jsx` | `features/cart/components/ProductTitle.jsx` | 3 |
-| `componets/CartWindow/child/ProductQuantity.jsx` | `features/cart/components/CartQuantity.jsx` | 3 |
-| `componets/CartWindow/child/ProductPrice.jsx` | `features/cart/components/ProductPrice.jsx` | 3 |
+| `componets/CartWindow/CartWindow.jsx` | `features/cart/components/CartList.jsx` | 3 ✓ |
+| `componets/CartWindow/child/ActionButtons.jsx` | `features/cart/components/CartActions.jsx` | 3 ✓ |
+| `componets/CartWindow/child/ProductItem.jsx` | `features/cart/components/CartItem.jsx` | 3 ✓ |
+| `componets/CartWindow/child/ProductImage.jsx` | `features/cart/components/ProductImage.jsx` | 3 ✓ |
+| `componets/CartWindow/child/ProductTitle.jsx` | `features/cart/components/ProductTitle.jsx` | 3 ✓ |
+| `componets/CartWindow/child/ProductQuantity.jsx` | `features/cart/components/CartQuantity.jsx` | 3 ✓ |
+| `componets/CartWindow/child/ProductPrice.jsx` | `features/cart/components/ProductPrice.jsx` | 3 ✓ |
 | `componets/CheckoutList/CheckoutList.jsx` | `features/checkout/components/CheckoutForm.jsx`, split `hooks/useCheckout.js`, `utils/validation.js`, `api/submitOrder.js` within checkout | 3, 4 |
 | `componets/CheckoutList/child/ProductList.jsx` | Merge into `features/cart/components/CartPreview.jsx`, composed by `app/routes/CheckoutRoute.jsx` | 3, 4 |
 | `componets/CheckoutList/child/ContactInfoForm.jsx` | `features/checkout/components/ContactInfoForm.jsx`, extract warehouse lookup to `api/getWarehouses.js` and `hooks/useWarehouses.js` within checkout | 4 |
@@ -212,7 +211,7 @@ Add new helpers and components when the work needs them.
 | `componets/CheckoutList/child/CartSummary.jsx` | `features/checkout/components/OrderSummary.jsx` with totals supplied via props | 4 |
 | `store/index.js` | `app/store.js` | 1, 3 |
 | `store/API/slices/fakeStoreApi.js` | `lib/fakeStoreApi.js` and `features/catalog/api/catalogApi.js` | 2 |
-| `store/slices/cartCount.js` | `features/cart/stores/cartCount.js`, `stores/cartSelectors.js`, `stores/cartPersistence.js` within cart | 3 |
+| `store/slices/cartCount.js` | `features/cart/stores/cartCount.js`, `stores/cartSelectors.js`, `stores/cartPersistence.js` within cart | 3 ✓ |
 | `store/slices/visibility.js` | Replaced by local state in `app/layout/CategoryMenu.jsx` | 1 |
 | `utils/API_CONFIG_BASE.js` | `config/api.js` | 2 |
 | `utils/routes.js` | `config/routes.js` | 1 |

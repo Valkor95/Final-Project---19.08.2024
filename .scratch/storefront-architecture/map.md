@@ -17,7 +17,7 @@ The [roadmap](../../ROADMAP.md) specifies the milestone sequence and the destina
 
 1. The app shell and route setup are complete.
 2. The catalog API and components are in place. Complete the [catalog checks](../../ROADMAP.md#2-catalog).
-3. Implement cart state, persistence, and a common pricing result from catalog data that the app supplies.
+3. Cart state, persistence, and a common pricing result are implemented. Complete the [manual checks](../../ROADMAP.md#3-cart-and-checkout-data).
 4. Use this result at checkout and control requests in one location.
 5. Remove temporary legacy paths and examine imports.
 
@@ -46,15 +46,13 @@ The issues below specify the data and results that the screens show.
 
 ## Open issues
 
-- [01 Cart pricing and product availability](issues/01-cart-pricing.md) (milestone 3)
-- [02 Saved cart recovery and write timing](issues/02-cart-persistence.md) (milestone 3)
+- [01 Cart pricing and product availability](issues/01-cart-pricing.md) (milestone 3) — resolved
+- [02 Saved cart recovery and write timing](issues/02-cart-persistence.md) (milestone 3) — resolved
 - [03 Warehouse selection](issues/03-delivery-selection.md) (milestone 4)
 - [04 Order submission and cart clearing](issues/04-order-submission.md) (milestone 4)
 
 ## Open questions
 
-- What must the availability and pricing result contain?
-- How must the app recover saved cart data?
 - When is a warehouse selection valid?
 - When must the app clear cart entries?
 - After agreement on workflow scenarios, does repeated test setup justify common fixtures or a test harness?

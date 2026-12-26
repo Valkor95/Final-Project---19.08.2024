@@ -22,7 +22,8 @@ Follow the [architecture rules](../../BULLETPROOF_REACT_RULES.md) and the [roadm
 4. Milestone 2 moved [category navigation][@/fb/features/catalog/components/CategoryNavigation.jsx] and the product views to the catalog feature.
 5. The category menu supplies the category list, query status, and callbacks to the navigation component.
 6. Verify the catalog before you move the cart and checkout components in milestones 3 and 4.
-7. At each implementation milestone, run lint and the build.
+7. Milestone 3 moved the cart components to `src/fb/features/cart/components/`.
+8. At each implementation milestone, run lint and the build.
 
 The app layout supplies shell data such as the cart badge count.
 The app provider applies the theme.
