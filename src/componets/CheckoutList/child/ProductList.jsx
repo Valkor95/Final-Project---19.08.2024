@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import { Grid, Paper, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-import ProductImage from '../../CartWindow/child/ProductImage.jsx';
-import ProductPrice from '../../CartWindow/child/ProductPrice';
-import ProductTitle from '../../CartWindow/child/ProductTitle';
+import ProductImage from '@/componets/CartWindow/child/ProductImage.jsx';
+import ProductPrice from '@/componets/CartWindow/child/ProductPrice';
+import ProductTitle from '@/componets/CartWindow/child/ProductTitle';
 
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: '#fff',

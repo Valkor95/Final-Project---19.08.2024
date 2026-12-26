@@ -7,7 +7,7 @@ import { styled } from '@mui/material/styles';
 
 import { cardHoverScale } from '@/fb/lib/cardStyles.js';
 
-import { removeFromCart } from '../../../store/slices/cartCount.js';
+import { removeFromCart } from '@/store/slices/cartCount.js';
 import ProductImage from './ProductImage';
 import ProductPrice from './ProductPrice';
 import ProductQuantity from './ProductQuantity';

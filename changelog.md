@@ -72,3 +72,12 @@
 - Used `injectEndpoints()` in `src/fb/features/catalog/api/catalogApi.js` to add four product and category queries to the shared API.
 - Updated the catalog, cart, and checkout imports to use the existing query hooks from the catalog feature.
 - Kept the same request URLs, endpoint names, Redux reducer path, middleware registration, and cache settings.
+
+11. 26.12.2026 - refactor: [0010] migrate catalog components (uncommitted)
+
+- Moved category navigation, the product grid, cards, product details, and the loading and empty views to `src/fb/features/catalog/components/`.
+- Moved product queries and cart actions to the app routes. The components use callbacks to add products to the cart.
+- Changed the catalog route to request only the selected category when a category is active.
+- Removed the cart action from **Back to menu**. The button now opens the catalog without adding a product.
+- Added a loading indicator without a simulated percentage and a **Retry** button for failed requests.
+- Updated the migration plans. The milestone 2 checks remain open.

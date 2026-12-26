@@ -1,31 +1,29 @@
-import { useEffect } from 'react';
-
+import { useDispatch } from 'react-redux';
 import { useParams } from 'react-router-dom';
 
-import LoadingIndicator from '@/componets/ProductList/LoadingIndicator.jsx';
-import NoProductsMessage from '@/componets/ProductList/NoProductsMesssage.jsx';
-import ProductGrid from '@/componets/ProductList/ProductGrid.jsx';
-import { useGetProductsQuery, useLazyGetProductsByCategoryQuery } from '@/fb/features/catalog/api/catalogApi.js';
+import { useGetProductsByCategoryQuery, useGetProductsQuery } from '@/fb/features/catalog/api/catalogApi.js';
+import LoadingIndicator from '@/fb/features/catalog/components/LoadingIndicator.jsx';
+import NoProductsMessage from '@/fb/features/catalog/components/NoProductsMessage.jsx';
+import ProductGrid from '@/fb/features/catalog/components/ProductGrid.jsx';
+import { addToCart } from '@/store/slices/cartCount.js';
 
 const CatalogRoute = () => {
   const { categoriesName } = useParams();
-  const { data: allProducts, isLoading: isLoadingAllProducts } = useGetProductsQuery();
-  const [getProductsByCategory, { data: categoryProducts, isLoading: isLoadingCategoryProducts }] =
-    useLazyGetProductsByCategoryQuery();
+  const dispatch = useDispatch();
+  const allProducts = useGetProductsQuery(undefined, { skip: Boolean(categoriesName) });
+  const categoryProducts = useGetProductsByCategoryQuery(categoriesName, { skip: !categoriesName });
+  const { currentData: products, isFetching, isError, refetch } = categoriesName ? categoryProducts : allProducts;
 
-  useEffect(() => {
-    if (categoriesName) {
-      getProductsByCategory(categoriesName);
-    }
-  }, [categoriesName, getProductsByCategory]);
+  if (isFetching && !products) return <LoadingIndicator />;
+  if (isError) return <NoProductsMessage onRetry={refetch} />;
+  if (!products?.length) return <NoProductsMessage />;
 
-  if (isLoadingAllProducts || isLoadingCategoryProducts) return <LoadingIndicator />;
-  const productsToDisplay = categoriesName ? categoryProducts : allProducts;
-  if (!productsToDisplay) {
-    return <NoProductsMessage />;
-  }
-
-  return <ProductGrid products={productsToDisplay} />;
+  return (
+    <ProductGrid
+      products={products}
+      onAddToCart={id => dispatch(addToCart({ id }))}
+    />
+  );
 };
 
 export default CatalogRoute;

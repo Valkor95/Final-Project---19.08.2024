@@ -15,8 +15,8 @@ The [roadmap](../../ROADMAP.md) specifies the milestone sequence and the destina
 
 ## Milestones
 
-1. Set up app composition.
-2. Set up the catalog feature.
+1. The app shell and route setup are complete.
+2. The catalog API and components are in place. Complete the [catalog checks](../../ROADMAP.md#2-catalog).
 3. Implement cart state, persistence, and a common pricing result from catalog data that the app supplies.
 4. Use this result at checkout and control requests in one location.
 5. Remove temporary legacy paths and examine imports.
@@ -38,7 +38,7 @@ The issues below specify the data and results that the screens show.
 
 - Use `src/fb/app/`, `src/fb/features/`, and the common root directories specified in the architecture rules.
 - Connect the catalog, cart, and checkout features through app routes and hooks.
-- Import definitions directly from their files.
+- Import definitions directly from their files. Follow the [import rules](../../BULLETPROOF_REACT_RULES.md#import-paths).
 - Do not import one feature into a different feature.
 - Keep React Router, Redux Toolkit, RTK Query, Formik, and Yup during migration.
 - Configure the FakeStore RTK Query base once in `src/fb/lib/`.

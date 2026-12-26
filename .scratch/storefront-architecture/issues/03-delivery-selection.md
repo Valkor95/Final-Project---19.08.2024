@@ -33,4 +33,4 @@ The parent component keeps the delivery method and warehouse options separate fr
 In this example, a customer changes the city from Kyiv to Lviv before the response for Kyiv arrives.
 Which options and selection can the customer use after this change?
 
-Evidence: [city and warehouse lookup](../../../src/componets/CheckoutList/child/ContactInfoForm.jsx), [delivery form](../../../src/componets/CheckoutList/child/DeliveryMethodForm.jsx), and [checkout form state](../../../src/componets/CheckoutList/CheckoutList.jsx#L16).
+Evidence: [city and warehouse lookup](../../../src/componets/CheckoutList/child/ContactInfoForm.jsx), [delivery form](../../../src/componets/CheckoutList/child/DeliveryMethodForm.jsx), and [checkout form state](../../../src/componets/CheckoutList/CheckoutList.jsx#L24).

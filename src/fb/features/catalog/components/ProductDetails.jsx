@@ -1,28 +1,13 @@
-import { useDispatch } from 'react-redux';
-import { Link, useParams } from 'react-router-dom';
+import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 
 import { Box, Button, CardMedia, Grid, Typography } from '@mui/material';
 
 import { ROUTES } from '@/fb/config/routes.js';
 
-import { useGetProductByIdQuery } from '@/fb/features/catalog/api/catalogApi.js';
-import { addToCart } from '../../store/slices/cartCount.js';
-import LoadingIndicator from './LoadingIndicator.jsx';
-import NoProductsMessage from './NoProductsMesssage.jsx';
-
-const CardPage = () => {
-  const styles = cardPageStyles();
-
-  const { id } = useParams();
-  const dispatch = useDispatch();
-  const { data: product, isLoading, isError } = useGetProductByIdQuery(id);
-
-  const handleAddToCart = () => {
-    dispatch(addToCart({ id: product.id }));
-  };
-
-  if (isLoading) return <LoadingIndicator />;
-  if (isError) return <NoProductsMessage />;
+const ProductDetails = props => {
+  const { product, onAddToCart } = props;
+  const styles = productDetailsStyles();
 
   return (
     <Box sx={styles.container}>
@@ -76,7 +61,7 @@ const CardPage = () => {
             <Button
               variant="contained"
               color="primary"
-              onClick={handleAddToCart}
+              onClick={() => onAddToCart(product.id)}
             >
               Add to Cart
             </Button>
@@ -85,7 +70,6 @@ const CardPage = () => {
               to={ROUTES.HOME}
               variant="contained"
               color="secondary"
-              onClick={handleAddToCart}
             >
               Back to menu
             </Button>
@@ -96,7 +80,7 @@ const CardPage = () => {
   );
 };
 
-const cardPageStyles = () => ({
+const productDetailsStyles = () => ({
   container: { padding: 1 },
   image: {
     width: '80%',
@@ -108,4 +92,16 @@ const cardPageStyles = () => ({
   actions: { display: 'flex', flexWrap: 'wrap', gap: 2 },
 });
 
-export default CardPage;
+ProductDetails.propTypes = {
+  onAddToCart: PropTypes.func.isRequired,
+  product: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    title: PropTypes.string.isRequired,
+    image: PropTypes.string.isRequired,
+    price: PropTypes.number.isRequired,
+    category: PropTypes.string.isRequired,
+    description: PropTypes.string.isRequired,
+  }).isRequired,
+};
+
+export default ProductDetails;

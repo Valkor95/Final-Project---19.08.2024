@@ -5,9 +5,9 @@ import { Button, List, ListItemButton, Typography } from '@mui/material';
 
 import { ROUTES } from '@/fb/config/routes.js';
 
-const Sidebar = props => {
+const CategoryNavigation = props => {
   const { categories = [], loading, error, onRetry, onSelect } = props;
-  const styles = sidebarStyles();
+  const styles = categoryNavigationStyles();
 
   if (loading) return <Typography role="status">Loading categories…</Typography>;
   if (error) return <Button onClick={onRetry}>Retry loading categories</Button>;
@@ -39,11 +39,11 @@ const Sidebar = props => {
   );
 };
 
-const sidebarStyles = () => ({
+const categoryNavigationStyles = () => ({
   list: { '& .active': { bgcolor: 'action.selected' }, overflowWrap: 'anywhere' },
 });
 
-Sidebar.propTypes = {
+CategoryNavigation.propTypes = {
   categories: PropTypes.arrayOf(PropTypes.string),
   loading: PropTypes.bool.isRequired,
   error: PropTypes.bool.isRequired,
@@ -51,4 +51,4 @@ Sidebar.propTypes = {
   onSelect: PropTypes.func,
 };
 
-export default Sidebar;
+export default CategoryNavigation;

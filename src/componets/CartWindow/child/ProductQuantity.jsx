@@ -7,7 +7,7 @@ import { Grid, IconButton, Typography } from '@mui/material';
 
 import { cardHoverScale } from '@/fb/lib/cardStyles.js';
 
-import { decrementQuantity, incrementQuantity } from '../../../store/slices/cartCount.js';
+import { decrementQuantity, incrementQuantity } from '@/store/slices/cartCount.js';
 
 const ProductQuantity = props => {
   const { id, quantity } = props;

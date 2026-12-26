@@ -5,8 +5,8 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Box, Button, Collapse, Drawer, IconButton, Stack, Typography, useMediaQuery } from '@mui/material';
 
-import Sidebar from '@/componets/Sidebar/Sidebar.jsx';
 import { useGetCategoriesQuery } from '@/fb/features/catalog/api/catalogApi.js';
+import CategoryNavigation from '@/fb/features/catalog/components/CategoryNavigation.jsx';
 
 const CategoryMenu = () => {
   const desktop = useMediaQuery(theme => theme.breakpoints.up('md'));
@@ -15,7 +15,7 @@ const CategoryMenu = () => {
   const styles = categoryMenuStyles(open);
   const close = () => setOpen(false);
   const links = (
-    <Sidebar
+    <CategoryNavigation
       categories={data}
       loading={isFetching}
       error={isError}

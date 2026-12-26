@@ -51,10 +51,10 @@ Paths such as `app/`, `features/`, and `lib/` are relative to `src/fb/`.
 
 - From `app/`, import feature definitions directly from the files that define them.
 - Use direct file imports between common directories.
-- Use relative imports inside a feature.
+- Use `./` for local imports from the same directory or a subdirectory.
 - Export public functions, hooks, and components from the files that define them.
 - Try to prevent wildcard re-exports and `index.js` files that re-export a complete feature.
-- For imports from `src/`, use `@/` as the source alias.
+- Use `@/` for imports from the source root, including paths that would start with `../`.
 
 Vite and `jsconfig.json` use the same alias.
 For example, `@/fb/config/routes.js` refers to `src/fb/config/routes.js`.
@@ -62,8 +62,10 @@ For example, `@/fb/config/routes.js` refers to `src/fb/config/routes.js`.
 ### Route examples
 
 The catalog route imports `ProductGrid` from `@/fb/features/catalog/components/ProductGrid.jsx`.
-It imports `addToCart` from `@/fb/features/cart/stores/cartCount.js`.
-The route passes an `onAddToCart` callback to the grid.
+The catalog and product routes import `addToCart` from `@/store/slices/cartCount.js`.
+In milestone 3, change both imports to `@/fb/features/cart/stores/cartCount.js`.
+The catalog route passes an `onAddToCart` callback to the grid.
+The product route passes this callback to `ProductDetails`.
 The catalog components need only this callback.
 
 The checkout route can pass cart lines, totals, and an order confirmation callback to the checkout form.

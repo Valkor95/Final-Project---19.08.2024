@@ -1,11 +1,12 @@
 # Bulletproof React storefront migration roadmap
 
 **Status** — Milestone 1 is complete. The storefront uses the [MUI shell](src/fb/app/layout/StorefrontLayout.jsx).
-The next step is the catalog migration.
+Milestone 2 implementation is complete. Catalog verification remains open.
 
-The app adapts category links and route views from `src/componets/`.
-It registers the FakeStore API and cart reducer from `src/store/`.
-In milestones 2–4, move these dependencies to the applicable modules.
+The [catalog feature](src/fb/features/catalog/) contains the product and category queries and components.
+The app routes supply callbacks that use the cart action from `src/store/`.
+The cart and checkout views still use `src/componets/`.
+Move these dependencies in milestones 3 and 4.
 Keep Bootstrap stylesheets and packages until the milestone 5 audit.
 
 Migrate one feature at a time as specified in the [Bulletproof React architecture rules](BULLETPROOF_REACT_RULES.md).
@@ -102,19 +103,21 @@ The checks also confirmed product addition, checkout navigation, and focus movem
 
 ### 2. Catalog
 
-- [ ] Move the FakeStore base configuration to `config/api.js`.
-- [ ] Move the RTK Query instance to `lib/fakeStoreApi.js`.
-- [ ] Use endpoint injection to move product and category endpoint declarations and hooks to `features/catalog/api/`.
-- [ ] Keep the registration and cache behavior of `fakeStoreApi`.
-- [ ] Move category navigation, product grid, cards, product details, and loading and empty views to `features/catalog/components/`.
-- [ ] Pass route parameters and query results through `app/routes/` or catalog hooks.
-- [ ] Supply callbacks from the app to add products to the cart.
-- [ ] Until milestone 3, use the legacy cart action.
-- [ ] Correct the Back to menu handler in `CardPage.jsx`. It also adds a product to the cart.
-- [ ] Make sure that only Add to Cart changes the quantity on the product page.
+- [x] Move the FakeStore base configuration to `config/api.js`.
+- [x] Move the RTK Query instance to `lib/fakeStoreApi.js`.
+- [x] Use endpoint injection to move product and category endpoint declarations and hooks to `features/catalog/api/`.
+- [x] Keep the registration and cache behavior of `fakeStoreApi`.
+- [x] Move category navigation, product grid, cards, product details, and loading and empty views to `features/catalog/components/`.
+- [x] Use the route parameters in `CatalogRoute` and `ProductRoute` to select the product queries.
+- [x] Pass category data from `CategoryMenu` to `CategoryNavigation`.
+- [x] Supply callbacks from the app to add products to the cart.
+- [x] Until milestone 3, use the legacy cart action.
+- [x] Remove the cart action from **Back to menu** in `ProductDetails.jsx`.
+- [ ] Verify that only **Add to Cart** changes the quantity on the product page.
 - [ ] Examine category navigation, direct product links, prices, and the Add to Cart action.
-- [ ] Examine the loading, empty, and error states.
-- [ ] Remove the old catalog paths and adapters after migration.
+- [ ] Examine the loading, empty, and error states. Test **Retry** after a failed request.
+- [ ] Run `npm run lint` and `npm run build` for milestone 2.
+- [x] Remove the old catalog paths and adapters after migration.
 
 ### 3. Cart and checkout data
 
@@ -123,10 +126,11 @@ The checks also confirmed product addition, checkout navigation, and focus movem
 - [ ] Register the persistence listener.
 - [ ] Use cart entries and one query for the complete catalog in `app/hooks/useCartDetails.js`.
 - [ ] Use the cart feature to calculate availability, quantity, and prices. See [cart pricing](.scratch/storefront-architecture/issues/01-cart-pricing.md).
-- [ ] During migration, supply the same result to the cart and the legacy checkout route.
-- [ ] Keep product queries outside loops.
+- [ ] Supply the same result to `CartRoute` and `CheckoutRoute` while they use the legacy views.
+- [ ] Keep the catalog query outside loops when you move it to `useCartDetails`.
 - [ ] Make sure that sequential product requests do not occur again.
 - [ ] Move the cart components.
+- [ ] Update the `addToCart` imports in `CatalogRoute` and `ProductRoute` to use `@/fb/features/cart/stores/cartCount.js`.
 - [ ] Connect the cart actions through the app.
 - [ ] Supply cart data to checkout through props or a cart preview that the app assembles.
 - [ ] Let customers remove unavailable entries.

@@ -4,7 +4,7 @@ Status: complete (2026-12-22)
 
 ## Layout decision
 
-The [layout](../../../src/fb/app/layout/StorefrontLayout.jsx) uses one MUI Container and a responsive Stack.
+The [layout][@/fb/app/layout/StorefrontLayout.jsx] uses one MUI Container and a responsive Stack.
 All routes have the same reading order.
 
 1. Header
@@ -12,11 +12,11 @@ All routes have the same reading order.
 3. Main content
 4. Footer
 
-The [theme](../../../src/fb/lib/theme.js) specifies gray surfaces, the primary badge color, typography, and focus styles.
+The [theme][@/fb/lib/theme.js] specifies gray surfaces, the primary badge color, typography, and focus styles.
 The search field in the header stays read-only until the search function is available.
 
-The [category menu](../../../src/fb/app/layout/CategoryMenu.jsx) controls its open state and requests categories when necessary.
-The two layouts use the same [category links](../../../src/componets/Sidebar/Sidebar.jsx).
+The [category menu][@/fb/app/layout/CategoryMenu.jsx] controls its open state and requests categories when necessary.
+The two layouts use the same [category links][@/fb/features/catalog/components/CategoryNavigation.jsx].
 
 ### Width of 900 px or more
 
@@ -48,3 +48,8 @@ The Chromium checks at the two baseline widths included these items.
 
 The checks excluded delivery and order submission.
 Bootstrap stylesheets and packages stay until the [final cleanup](04-bootstrap-removal.md).
+
+[@/fb/app/layout/StorefrontLayout.jsx]: ../../../src/fb/app/layout/StorefrontLayout.jsx
+[@/fb/lib/theme.js]: ../../../src/fb/lib/theme.js
+[@/fb/app/layout/CategoryMenu.jsx]: ../../../src/fb/app/layout/CategoryMenu.jsx
+[@/fb/features/catalog/components/CategoryNavigation.jsx]: ../../../src/fb/features/catalog/components/CategoryNavigation.jsx
