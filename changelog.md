@@ -73,7 +73,7 @@
 - Updated the catalog, cart, and checkout imports to use the existing query hooks from the catalog feature.
 - Kept the same request URLs, endpoint names, Redux reducer path, middleware registration, and cache settings.
 
-11. 26.12.2026 - refactor: [0010] migrate catalog components (uncommitted)
+11. 26.12.2026 - refactor: [0010] migrate catalog components 
 
 - Moved category navigation, the product grid, cards, product details, and the loading and empty views to `src/fb/features/catalog/components/`.
 - Moved product queries and cart actions to the app routes. The components use callbacks to add products to the cart.
@@ -81,3 +81,13 @@
 - Removed the cart action from **Back to menu**. The button now opens the catalog without adding a product.
 - Added a loading indicator without a simulated percentage and a **Retry** button for failed requests.
 - Updated the migration plans. The milestone 2 checks remain open.
+
+12. 26.12.2026 - refactor: [0011] migrate cart state and pricing 
+
+- Moved cart state, selectors, pure price calculations, and persistence to `src/fb/features/cart/`. The slice uses pure reducers. A persistence adapter restores entries at initialization and saves after state changes. Invalid or corrupt data falls back silently to an empty cart.
+- Added `src/fb/app/hooks/useCartDetails.js`. The hook runs one catalog query, skips it when the cart is empty, and memoizes the pricing result. Cart and checkout routes use the same result.
+- Moved cart components to `src/fb/features/cart/components/`: `CartList`, `CartListPreview`, `CartItem`, `CartQuantity`, `CartActions`, `CartUnavailableMessage`, `ProductImage`, `ProductTitle`, and `ProductPrice`. Components receive data and callbacks as props. They make no direct requests or storage calls.
+- Updated `CatalogRoute` and `ProductRoute` to import `addToCart` from the cart feature.
+- Connected cart actions through the app. The cart route shows quantity controls, removal, and clearing. The checkout route shows a read-only preview and blocks submission when any product lacks a price.
+- Fixed the order payload to send `{ id, quantity }` entries, matching the original API contract.
+- Updated the migration roadmap, architecture map, and MUI migration map. Marked issues 01 (cart pricing) and 02 (cart persistence) as resolved.

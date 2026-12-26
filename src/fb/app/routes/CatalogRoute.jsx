@@ -5,7 +5,7 @@ import { useGetProductsByCategoryQuery, useGetProductsQuery } from '@/fb/feature
 import LoadingIndicator from '@/fb/features/catalog/components/LoadingIndicator.jsx';
 import NoProductsMessage from '@/fb/features/catalog/components/NoProductsMessage.jsx';
 import ProductGrid from '@/fb/features/catalog/components/ProductGrid.jsx';
-import { addToCart } from '@/store/slices/cartCount.js';
+import { addToCart } from '@/fb/features/cart/stores/cartCount.js';
 
 const CatalogRoute = () => {
   const { categoriesName } = useParams();

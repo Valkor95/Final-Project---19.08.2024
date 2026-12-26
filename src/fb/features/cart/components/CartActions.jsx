@@ -1,4 +1,4 @@
-import { useDispatch } from 'react-redux';
+import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 
 import ShoppingCartCheckoutIcon from '@mui/icons-material/ShoppingCartCheckout';
@@ -7,12 +7,9 @@ import { Button, Stack } from '@mui/material';
 import { ROUTES } from '@/fb/config/routes.js';
 import { cardHoverScale } from '@/fb/lib/cardStyles.js';
 
-import { clearCart } from '@/store/slices/cartCount.js';
-
-const ActionButtons = () => {
-  const styles = actionButtonsStyles();
-
-  const dispatch = useDispatch();
+const CartActions = props => {
+  const { onClear } = props;
+  const styles = cartActionsStyles();
 
   return (
     <Stack
@@ -24,7 +21,7 @@ const ActionButtons = () => {
         sx={styles.button}
         variant="contained"
         color="secondary"
-        onClick={() => dispatch(clearCart())}
+        onClick={onClear}
       >
         Очистить корзину
       </Button>
@@ -42,9 +39,13 @@ const ActionButtons = () => {
   );
 };
 
-const actionButtonsStyles = () => ({
+const cartActionsStyles = () => ({
   actions: { mt: 2 },
   button: cardHoverScale,
 });
 
-export default ActionButtons;
+CartActions.propTypes = {
+  onClear: PropTypes.func.isRequired,
+};
+
+export default CartActions;

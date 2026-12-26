@@ -1,7 +1,7 @@
 # Agree on cart pricing and product availability
 
 Type: grilling
-Status: open
+Status: resolved
 
 ## Migration context
 
@@ -31,3 +31,11 @@ The roadmap proposes that customers can remove unavailable entries.
 It also proposes that checkout stays blocked until all entries have prices.
 
 Evidence: [cart display](../../../src/componets/CartWindow/CartWindow.jsx), [checkout totals](../../../src/componets/CheckoutList/CheckoutList.jsx#L35), [checkout product list](../../../src/componets/CheckoutList/child/ProductList.jsx), and [catalog queries](../../../src/fb/features/catalog/api/catalogApi.js).
+
+## Resolution
+
+- Customers can remove entries without a price.
+- Checkout stays blocked until all entries have prices.
+- Total counts only priced entries and is marked as partial.
+- `CartList.jsx` and `CartListPreview.jsx` show unavailable entries separately.
+- `getCartSummary` returns `hasAllPrices` and `catalogStatus` for the checkout block.

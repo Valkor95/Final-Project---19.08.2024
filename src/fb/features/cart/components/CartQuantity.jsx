@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import { useDispatch } from 'react-redux';
 
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
@@ -7,13 +6,9 @@ import { Grid, IconButton, Typography } from '@mui/material';
 
 import { cardHoverScale } from '@/fb/lib/cardStyles.js';
 
-import { decrementQuantity, incrementQuantity } from '@/store/slices/cartCount.js';
-
-const ProductQuantity = props => {
-  const { id, quantity } = props;
-  const styles = productQuantityStyles();
-
-  const dispatch = useDispatch();
+const CartQuantity = props => {
+  const { id, quantity, onIncrement, onDecrement } = props;
+  const styles = cartQuantityStyles();
 
   return (
     <Grid
@@ -24,13 +19,13 @@ const ProductQuantity = props => {
       <Typography>Количество: {quantity}</Typography>
       <IconButton
         aria-label="Increase quantity"
-        onClick={() => dispatch(incrementQuantity({ id }))}
+        onClick={() => onIncrement(id)}
       >
         <AddIcon sx={styles.icon} />
       </IconButton>
       <IconButton
         aria-label="Decrease quantity"
-        onClick={() => dispatch(decrementQuantity({ id }))}
+        onClick={() => onDecrement(id)}
       >
         <RemoveIcon sx={styles.icon} />
       </IconButton>
@@ -38,13 +33,15 @@ const ProductQuantity = props => {
   );
 };
 
-const productQuantityStyles = () => ({
+const cartQuantityStyles = () => ({
   icon: cardHoverScale,
 });
 
-ProductQuantity.propTypes = {
+CartQuantity.propTypes = {
   id: PropTypes.number.isRequired,
   quantity: PropTypes.number.isRequired,
+  onIncrement: PropTypes.func.isRequired,
+  onDecrement: PropTypes.func.isRequired,
 };
 
-export default ProductQuantity;
+export default CartQuantity;

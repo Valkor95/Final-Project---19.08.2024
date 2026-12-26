@@ -1,7 +1,7 @@
 # Agree on saved cart recovery and write timing
 
 Type: grilling
-Status: open
+Status: resolved
 
 ## Migration context
 
@@ -29,3 +29,11 @@ Specify observable results for each check.
 - Clear the cart.
 
 Evidence: [cart state and storage](../../../src/store/slices/cartCount.js), [store setup](../../../src/fb/app/store.js), and [storefront roadmap](../../../ROADMAP.md).
+
+## Resolution
+
+- Silent fallback: restore returns an empty cart on corrupt or unavailable data.
+- Save failures are logged to the console; the in-memory cart keeps working until reload.
+- `cartCount` key and `{ id, quantity }` format kept.
+- Persistence listener registered in `app/store.js` after `configureStore`.
+- Reducers are pure; persistence happens only in the listener.
