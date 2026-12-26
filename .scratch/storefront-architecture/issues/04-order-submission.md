@@ -35,4 +35,4 @@ Start with the roadmap proposal to take a snapshot of the current Redux cart at 
 Use controlled responses and sample data for these tests.
 Supply the decisions about each result to the [MUI checkout feedback issue](../../mui-migration/issues/03-checkout-feedback.md).
 
-Evidence: [checkout submission](../../../src/componets/CheckoutList/CheckoutList.jsx#L53), [submit control](../../../src/componets/CheckoutList/child/CartSummary.jsx#L24), and [storefront roadmap](../../../ROADMAP.md).
+Evidence: [checkout submission](../../../src/componets/CheckoutList/CheckoutList.jsx#L64), [submit control](../../../src/componets/CheckoutList/child/CartSummary.jsx#L32), and [storefront roadmap](../../../ROADMAP.md).

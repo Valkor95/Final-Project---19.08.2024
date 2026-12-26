@@ -36,4 +36,4 @@ Include these steps in the procedure.
 5. Update the lockfile to include the removal of the two packages.
 6. Make sure that the final lint and build commands pass.
 
-Evidence: [HTML stylesheet](../../../index.html#L6), [entry point import](../../../src/main.jsx#L1), and [dependencies](../../../package.json#L12).
+Evidence: [HTML stylesheet](../../../index.html#L6), [entry point import](../../../src/main.jsx#L1), and [dependencies](../../../package.json#L18).

@@ -18,22 +18,22 @@ Follow the [architecture rules](../../BULLETPROOF_REACT_RULES.md) and the [roadm
 
 1. Record the baseline lint and build results.
 2. In milestone 1, compare the shell with the [baseline](issues/01-visual-baseline.md).
-3. Examine the [app layout](../../src/fb/app/layout/StorefrontLayout.jsx), [category menu](../../src/fb/app/layout/CategoryMenu.jsx), [header](../../src/fb/app/layout/Header.jsx), and [footer](../../src/fb/app/layout/Footer.jsx).
-4. In milestone 2, move the [category sidebar](../../src/componets/Sidebar/Sidebar.jsx) to the catalog feature. It uses MUI.
-5. Use explicit inputs and callbacks to connect the sidebar to the app layout.
-6. Move catalog, cart, and checkout components during their applicable milestones.
+3. Examine the [app layout][@/fb/app/layout/StorefrontLayout.jsx], [category menu][@/fb/app/layout/CategoryMenu.jsx], [header][@/fb/app/layout/Header.jsx], and [footer][@/fb/app/layout/Footer.jsx].
+4. Milestone 2 moved [category navigation][@/fb/features/catalog/components/CategoryNavigation.jsx] and the product views to the catalog feature.
+5. The category menu supplies the category list, query status, and callbacks to the navigation component.
+6. Verify the catalog before you move the cart and checkout components in milestones 3 and 4.
 7. At each implementation milestone, run lint and the build.
 
 The app layout supplies shell data such as the cart badge count.
 The app provider applies the theme.
-If submission succeeds, checkout uses an app notification that stays on the screen when the route changes.
+In milestone 4, show a notification after a successful order. Keep it visible when the route changes.
 
 ## Checks and decisions
 
 - Examine the home, category, product, cart, and checkout routes.
 - Include direct product links, cart badge changes, quantity changes, narrow screens, and keyboard navigation.
 - Before the final checkout message decision, refer to the [availability and order rules](../storefront-architecture/map.md).
-- Work on the shell can continue while these questions are open.
+- The open checkout questions do not prevent catalog verification.
 - Use `grilling` and `domain-modeling` for decisions about behavior.
 - To compare navigation options for different screen widths, use `prototype`.
 
@@ -61,3 +61,9 @@ After removal of Bootstrap styles, which style changes outside the shell do the 
 - Visual redesign
 - Upgrade to a new major version of MUI
 - Search, accounts, or new routes as part of the header replacement
+
+[@/fb/app/layout/StorefrontLayout.jsx]: ../../src/fb/app/layout/StorefrontLayout.jsx
+[@/fb/app/layout/CategoryMenu.jsx]: ../../src/fb/app/layout/CategoryMenu.jsx
+[@/fb/app/layout/Header.jsx]: ../../src/fb/app/layout/Header.jsx
+[@/fb/app/layout/Footer.jsx]: ../../src/fb/app/layout/Footer.jsx
+[@/fb/features/catalog/components/CategoryNavigation.jsx]: ../../src/fb/features/catalog/components/CategoryNavigation.jsx

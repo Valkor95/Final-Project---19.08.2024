@@ -11,9 +11,10 @@ The `src/fb/app/hooks/useCartDetails.js` hook uses these with the RTK Query requ
 The cart and checkout routes receive the same result.
 Each route passes the data to its feature interface.
 
-In the implementation that this issue describes, the cart requests products in sequence.
-It uses `cartItems.id` as an effect dependency, although `cartItems` is an array.
-In that implementation, checkout calls product query hooks inside loops for the product list and the total calculation.
+Currently, `CartWindow` and `CheckoutList` each call `useGetProductsQuery` outside loops.
+Both skip the query when the cart is empty.
+Each view matches cart entries to products separately.
+Checkout counts all quantities but uses a price of zero for missing products when it calculates the total.
 
 ## Open questions
 
@@ -29,4 +30,4 @@ Use a cart with two units of a product with a known price and one unit of an una
 The roadmap proposes that customers can remove unavailable entries.
 It also proposes that checkout stays blocked until all entries have prices.
 
-Evidence: [cart display](../../../src/componets/CartWindow/CartWindow.jsx), [checkout totals](../../../src/componets/CheckoutList/CheckoutList.jsx#L23), [checkout product list](../../../src/componets/CheckoutList/child/ProductList.jsx#L18), and [catalog queries](../../../src/store/API/slices/fakeStoreApi.js).
+Evidence: [cart display](../../../src/componets/CartWindow/CartWindow.jsx), [checkout totals](../../../src/componets/CheckoutList/CheckoutList.jsx#L35), [checkout product list](../../../src/componets/CheckoutList/child/ProductList.jsx), and [catalog queries](../../../src/fb/features/catalog/api/catalogApi.js).

@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import { useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
 
 import { Box, Button, Card, CardActions, CardContent, CardMedia, Typography } from '@mui/material';
@@ -8,18 +7,11 @@ import { useMediaQuery } from '@mui/material';
 import { ROUTES } from '@/fb/config/routes.js';
 import { cardHover } from '@/fb/lib/cardStyles.js';
 
-import { addToCart } from '../../store/slices/cartCount.js';
-
 const ProductCard = props => {
-  const { product } = props;
+  const { product, onAddToCart } = props;
   const styles = productCardStyles();
 
   const isSmallScreen = useMediaQuery('(max-width:1400px)');
-  const dispatch = useDispatch();
-
-  const handleAddToCart = () => {
-    dispatch(addToCart({ id: product.id }));
-  };
 
   const truncateText = (text, wordLimit) => {
     const words = text.split(' ');
@@ -54,7 +46,7 @@ const ProductCard = props => {
               variant="h5"
               component="div"
             >
-              {product.price}$
+              ${product.price}
             </Typography>
           </Box>
         ) : (
@@ -63,7 +55,7 @@ const ProductCard = props => {
             variant="h4"
             component="div"
           >
-            {product.price}$
+            ${product.price}
           </Typography>
         )}
 
@@ -86,7 +78,7 @@ const ProductCard = props => {
           variant="contained"
           color="success"
           size="small"
-          onClick={handleAddToCart}
+          onClick={() => onAddToCart(product.id)}
         >
           Buy
         </Button>
@@ -103,6 +95,7 @@ const productCardStyles = () => ({
 });
 
 ProductCard.propTypes = {
+  onAddToCart: PropTypes.func.isRequired,
   product: PropTypes.shape({
     id: PropTypes.number.isRequired,
     image: PropTypes.string.isRequired,

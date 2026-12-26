@@ -23,7 +23,7 @@ Paths such as `features/`, `app/`, and `config/` are relative to `src/fb/`.
 13. Use the common interface components, configuration, and configured infrastructure from the root directories.
 14. In `app/`, connect features with explicit callbacks, values, or React children.
 15. Make sure that the new workflow operates correctly.
-16. Examine the imports.
+16. Follow the [import rules](BULLETPROOF_REACT_RULES.md#import-paths). Use `./` for local paths and `@/` for paths that would start with `../`.
 
 ## Example of an order history feature
 

@@ -7,7 +7,7 @@ import { Button, Stack } from '@mui/material';
 import { ROUTES } from '@/fb/config/routes.js';
 import { cardHoverScale } from '@/fb/lib/cardStyles.js';
 
-import { clearCart } from '../../../store/slices/cartCount.js';
+import { clearCart } from '@/store/slices/cartCount.js';
 
 const ActionButtons = () => {
   const styles = actionButtonsStyles();

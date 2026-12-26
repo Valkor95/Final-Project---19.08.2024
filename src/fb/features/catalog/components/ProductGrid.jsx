@@ -5,7 +5,7 @@ import { Grid } from '@mui/material';
 import ProductCard from './ProductCard.jsx';
 
 const ProductGrid = props => {
-  const { products } = props;
+  const { products, onAddToCart } = props;
   const styles = productGridStyles();
 
   return (
@@ -23,7 +23,10 @@ const ProductGrid = props => {
           md={4}
           lg={3}
         >
-          <ProductCard product={product} />
+          <ProductCard
+            product={product}
+            onAddToCart={onAddToCart}
+          />
         </Grid>
       ))}
     </Grid>
@@ -35,6 +38,7 @@ const productGridStyles = () => ({
 });
 
 ProductGrid.propTypes = {
+  onAddToCart: PropTypes.func.isRequired,
   products: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.number.isRequired,

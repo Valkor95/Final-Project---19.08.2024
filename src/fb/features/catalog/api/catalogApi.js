@@ -22,6 +22,7 @@ export const {
   useLazyGetCategoriesQuery,
   useLazyGetProductsQuery,
   useGetProductsQuery,
+  useGetProductsByCategoryQuery,
   useLazyGetProductsByCategoryQuery,
   useGetProductByIdQuery,
 } = catalogApi;
